@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fcfbf9;
+  --surface: #ffffff;
+  --tag: #f1ebdd;
+  --ink: #1d2a3a;
+  --navy: #245880;
+  --ink-soft: #525a6b;
+  --brass: #a97f3a;
+  --brass-deep: #7a5a24;
+  --brass-tint: #f3ebd9;
+  --go: #2e7d52;
+  --go-tint: #e2f0e7;
+  --stop: #ae382c;
+  --stop-tint: #f6e4e0;
+  --rule: #e5decf;
+  --rule-soft: #efeadd;
+  --shadow:
+    0 1px 2px rgba(28, 34, 48, 0.05),
+    0 8px 28px rgba(28, 34, 48, 0.06);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source-serif);
+  --font-grotesk: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+.mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.grotesk {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2.5px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
