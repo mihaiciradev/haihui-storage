@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 252" width="200" height="252" role="img" aria-label="Haihui Storage">
+  <title>Haihui Storage — single white ink (one-colour on dark)</title>
+  <path d="M28 102 Q28 68 62 68 L138 68 Q172 68 172 102 L172 150 C172 188 140 208 100 242 C60 208 28 188 28 150 Z" fill="#ffffff"></path>
+  <path d="M68 72 A34 34 0 0 1 132 72" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"></path>
+  <rect x="56" y="108" width="88" height="54" rx="11" fill="#245880"></rect>
+  <path d="M84 110 L84 100 Q84 92 92 92 L108 92 Q116 92 116 100 L116 110" fill="none" stroke="#ffffff" stroke-width="7"></path>
+  <line x1="80" y1="112" x2="80" y2="158" stroke="#ffffff" stroke-width="5"></line>
+  <line x1="120" y1="112" x2="120" y2="158" stroke="#ffffff" stroke-width="5"></line>
+</svg>
