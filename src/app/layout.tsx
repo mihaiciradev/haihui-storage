@@ -26,33 +26,32 @@ const siteUrl = "https://haihuistorage.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Haihui Storage — Luggage storage in your city",
+    default: "Haihui Storage · lasă bagajul, du-te haihui",
     template: "%s · Haihui Storage",
   },
   description:
-    "Haihui Storage lets travelers drop bags at trusted local shops and hostels near train stations and city centers — book online, scan a QR, go explore.",
+    "Lași bagajul la un magazin de încredere din centru sau de lângă gară și pleci să explorezi orașul liber. În curând în România.",
   keywords: [
-    "luggage storage",
-    "bagaje",
     "depozitare bagaje",
-    "luggage storage Brasov",
-    "luggage storage Bucharest",
-    "luggage storage Timisoara",
+    "bagaje gara",
+    "bagaje Brasov",
+    "bagaje Bucuresti",
+    "bagaje Timisoara",
   ],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "ro_RO",
     url: siteUrl,
     siteName: "Haihui Storage",
-    title: "Haihui Storage — Luggage storage in your city",
+    title: "Haihui Storage · lasă bagajul, du-te haihui",
     description:
-      "Drop your bags at a trusted local shop near you — book online, scan a QR, go explore.",
+      "Lași bagajul la un magazin de încredere și pleci să explorezi orașul liber. În curând în România.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Haihui Storage",
     description:
-      "Drop your bags at a trusted local shop near you — book online, scan a QR, go explore.",
+      "Lași bagajul la un magazin de încredere și pleci să explorezi orașul liber. În curând în România.",
   },
   robots: {
     index: true,
@@ -73,7 +72,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ro"
       className={`${bricolage.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
