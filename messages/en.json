@@ -1,0 +1,67 @@
+{
+  "shared": {
+    "appName": "Haihui Storage",
+    "logout": "Log out",
+    "loading": "Loading...",
+    "genericError": "Something went wrong. Please try again.",
+    "backHome": "Back to homepage"
+  },
+  "traveler": {
+    "login": {
+      "eyebrow": "Your account",
+      "title": "Sign in with your email",
+      "subtitle": "We'll send you a link. No password to remember.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "submit": "Send link",
+      "sentTitle": "Check your email",
+      "sentBody": "We sent you a sign-in link. Open it from this device."
+    },
+    "verify": {
+      "verifying": "Signing you in...",
+      "success": "Signed in. Redirecting...",
+      "error": "This link is no longer valid. Request a new one.",
+      "retry": "Request a new link"
+    },
+    "cont": {
+      "title": "You're signed in",
+      "body": "Your traveler account is active. Bookings will show up here soon."
+    }
+  },
+  "partner": {
+    "roster": {
+      "title": "Who are you?",
+      "subtitle": "Pick your name from the list to continue.",
+      "loadError": "Couldn't load the staff list. Rescan the location's QR code."
+    },
+    "pin": {
+      "title": "Enter your PIN",
+      "subtitle": "Your personal 4-6 digit code.",
+      "error": "Wrong PIN. Try again.",
+      "back": "Back to list",
+      "confirm": "Confirm"
+    },
+    "dashboard": {
+      "title": "You're signed in as a partner",
+      "body": "Your location's activity will show up here soon."
+    }
+  },
+  "admin": {
+    "login": {
+      "title": "Admin sign-in",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Continue"
+    },
+    "totp": {
+      "title": "Verification code",
+      "subtitle": "Enter the code from your authenticator app.",
+      "codeLabel": "Verification code",
+      "submit": "Confirm"
+    },
+    "dashboard": {
+      "title": "You're signed in as admin",
+      "body": "The admin panel will show up here soon."
+    }
+  }
+}

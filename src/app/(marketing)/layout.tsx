@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Serif_4, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",

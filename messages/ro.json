@@ -1,0 +1,67 @@
+{
+  "shared": {
+    "appName": "Haihui Storage",
+    "logout": "Ieși din cont",
+    "loading": "Se încarcă...",
+    "genericError": "Ceva nu a mers bine. Încearcă din nou.",
+    "backHome": "Înapoi la pagina principală"
+  },
+  "traveler": {
+    "login": {
+      "eyebrow": "Contul tău",
+      "title": "Intră cu adresa de email",
+      "subtitle": "Îți trimitem un link. Fără parolă de ținut minte.",
+      "emailLabel": "Adresa de email",
+      "emailPlaceholder": "nume@exemplu.ro",
+      "submit": "Trimite linkul",
+      "sentTitle": "Verifică-ți emailul",
+      "sentBody": "Ți-am trimis un link de autentificare. Deschide-l de pe acest dispozitiv."
+    },
+    "verify": {
+      "verifying": "Te autentificăm...",
+      "success": "Autentificare reușită. Te redirecționăm...",
+      "error": "Linkul nu mai este valid. Cere unul nou.",
+      "retry": "Cere un link nou"
+    },
+    "cont": {
+      "title": "Ești autentificat",
+      "body": "Contul tău de călător este activ. Rezervările vor apărea aici curând."
+    }
+  },
+  "partner": {
+    "roster": {
+      "title": "Cine ești?",
+      "subtitle": "Alege-ți numele din listă pentru a continua.",
+      "loadError": "Nu am putut încărca lista angajaților. Rescanează codul QR al locației."
+    },
+    "pin": {
+      "title": "Introdu codul PIN",
+      "subtitle": "Codul tău personal, format din 4-6 cifre.",
+      "error": "Cod PIN greșit. Încearcă din nou.",
+      "back": "Înapoi la listă",
+      "confirm": "Confirmă"
+    },
+    "dashboard": {
+      "title": "Ești autentificat ca partener",
+      "body": "Activitatea locației tale va apărea aici curând."
+    }
+  },
+  "admin": {
+    "login": {
+      "title": "Autentificare administrator",
+      "emailLabel": "Email",
+      "passwordLabel": "Parolă",
+      "submit": "Continuă"
+    },
+    "totp": {
+      "title": "Cod de verificare",
+      "subtitle": "Introdu codul din aplicația de autentificare.",
+      "codeLabel": "Cod de verificare",
+      "submit": "Confirmă"
+    },
+    "dashboard": {
+      "title": "Ești autentificat ca administrator",
+      "body": "Panoul de administrare va apărea aici curând."
+    }
+  }
+}
