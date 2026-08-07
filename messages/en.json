@@ -4,7 +4,11 @@
     "logout": "Log out",
     "loading": "Loading...",
     "genericError": "Something went wrong. Please try again.",
-    "backHome": "Back to homepage"
+    "backHome": "Back to homepage",
+    "retry": "Try again",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "rateLimitedTimed": "Too many attempts. Try again in {time}.",
+    "tryAgainNow": "You can try again now."
   },
   "traveler": {
     "login": {
@@ -29,6 +33,11 @@
     }
   },
   "partner": {
+    "entry": {
+      "title": "Scan your location code",
+      "body": "To sign in, scan the Haihui QR code at your workplace. Each location has its own code.",
+      "hint": "Can't find it? Ask your location manager."
+    },
     "roster": {
       "title": "Who are you?",
       "subtitle": "Pick your name from the list to continue.",
@@ -38,6 +47,9 @@
       "title": "Enter your PIN",
       "subtitle": "Your personal 4-6 digit code.",
       "error": "Wrong PIN. Try again.",
+      "lockedStaff": "Too many wrong attempts. Your account is temporarily locked. Try again in {time}.",
+      "lockedLocation": "Too many wrong attempts. This location is temporarily locked. Try again in {time}.",
+      "lockedGeneric": "Too many wrong attempts. Access is temporarily locked. Try again in {time}.",
       "back": "Back to list",
       "confirm": "Confirm"
     },
@@ -51,13 +63,18 @@
       "title": "Admin sign-in",
       "emailLabel": "Email",
       "passwordLabel": "Password",
-      "submit": "Continue"
+      "submit": "Continue",
+      "error": "Wrong email or password.",
+      "expired": "Your session expired. Please sign in again."
     },
     "totp": {
       "title": "Verification code",
       "subtitle": "Enter the code from your authenticator app.",
       "codeLabel": "Verification code",
-      "submit": "Confirm"
+      "submit": "Confirm",
+      "error": "Wrong code. Try again.",
+      "locked": "Too many wrong codes. Access is temporarily locked. Try again in {time}.",
+      "startOver": "Start over"
     },
     "dashboard": {
       "title": "You're signed in as admin",

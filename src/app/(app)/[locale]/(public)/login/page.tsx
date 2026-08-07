@@ -2,7 +2,8 @@
 
 import { useState, FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, isStatus, retryAfterSeconds } from "@/lib/api";
+import { formatDuration } from "@/lib/countdown";
 import AuthShell from "../../components/AuthShell";
 import FormField from "../../components/FormField";
 import SubmitButton from "../../components/SubmitButton";
@@ -23,7 +24,12 @@ export default function LoginPage() {
       setStatus("sent");
     } catch (err) {
       setStatus("error");
-      setError(err instanceof ApiError ? err.message : tShared("genericError"));
+      if (isStatus(err, 429)) {
+        const secs = retryAfterSeconds(err);
+        setError(secs != null ? tShared("rateLimitedTimed", { time: formatDuration(secs) }) : tShared("rateLimited"));
+      } else {
+        setError(err instanceof ApiError ? err.message : tShared("genericError"));
+      }
     }
   }
 

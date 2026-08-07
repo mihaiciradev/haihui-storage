@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["500", "700"],
 });
 
-const siteUrl = "https://haihuistorage.com";
+const siteUrl = "https://www.haihuistorage.ro";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

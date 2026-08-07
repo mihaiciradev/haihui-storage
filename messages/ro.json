@@ -4,7 +4,11 @@
     "logout": "Ieși din cont",
     "loading": "Se încarcă...",
     "genericError": "Ceva nu a mers bine. Încearcă din nou.",
-    "backHome": "Înapoi la pagina principală"
+    "backHome": "Înapoi la pagina principală",
+    "retry": "Reîncearcă",
+    "rateLimited": "Prea multe încercări. Așteaptă un moment și încearcă din nou.",
+    "rateLimitedTimed": "Prea multe încercări. Încearcă din nou în {time}.",
+    "tryAgainNow": "Poți încerca din nou."
   },
   "traveler": {
     "login": {
@@ -29,6 +33,11 @@
     }
   },
   "partner": {
+    "entry": {
+      "title": "Scanează codul locației",
+      "body": "Ca să te conectezi, scanează codul QR Haihui de la punctul tău de lucru. Fiecare locație are propriul cod.",
+      "hint": "Nu găsești codul? Întreabă administratorul locației."
+    },
     "roster": {
       "title": "Cine ești?",
       "subtitle": "Alege-ți numele din listă pentru a continua.",
@@ -38,6 +47,9 @@
       "title": "Introdu codul PIN",
       "subtitle": "Codul tău personal, format din 4-6 cifre.",
       "error": "Cod PIN greșit. Încearcă din nou.",
+      "lockedStaff": "Prea multe încercări greșite. Contul tău e blocat temporar. Încearcă din nou în {time}.",
+      "lockedLocation": "Prea multe încercări greșite. Această locație e blocată temporar. Încearcă din nou în {time}.",
+      "lockedGeneric": "Prea multe încercări greșite. Accesul e blocat temporar. Încearcă din nou în {time}.",
       "back": "Înapoi la listă",
       "confirm": "Confirmă"
     },
@@ -51,13 +63,18 @@
       "title": "Autentificare administrator",
       "emailLabel": "Email",
       "passwordLabel": "Parolă",
-      "submit": "Continuă"
+      "submit": "Continuă",
+      "error": "Email sau parolă greșite.",
+      "expired": "Sesiunea a expirat. Autentifică-te din nou."
     },
     "totp": {
       "title": "Cod de verificare",
       "subtitle": "Introdu codul din aplicația de autentificare.",
       "codeLabel": "Cod de verificare",
-      "submit": "Confirmă"
+      "submit": "Confirmă",
+      "error": "Cod greșit. Încearcă din nou.",
+      "locked": "Prea multe coduri greșite. Accesul e blocat temporar. Încearcă din nou în {time}.",
+      "startOver": "Reia de la început"
     },
     "dashboard": {
       "title": "Ești autentificat ca administrator",

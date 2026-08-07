@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, isStatus, errorDetail, retryAfterSeconds, retryTargetMs } from "@/lib/api";
+import { useCountdown, formatDuration } from "@/lib/countdown";
 import { useRouter } from "@/i18n/navigation";
 import AuthShell from "../../../components/AuthShell";
 import SubmitButton from "../../../components/SubmitButton";
@@ -21,7 +22,13 @@ type Step =
   | { name: "roster-error"; message: string }
   | { name: "picking"; staff: StaffMember[] }
   | { name: "pin"; staff: StaffMember[]; selected: StaffMember; pin: string; error?: string }
-  | { name: "submitting"; staff: StaffMember[]; selected: StaffMember };
+  | { name: "submitting"; staff: StaffMember[]; selected: StaffMember }
+  | {
+      name: "locked";
+      staff: StaffMember[];
+      targetMs: number | null;
+      scope?: "staff" | "location";
+    };
 
 const KEYPAD_DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
@@ -31,6 +38,7 @@ export default function PartnerLoginPage() {
   const params = useParams<{ locationToken: string }>();
   const router = useRouter();
   const [step, setStep] = useState<Step>({ name: "loading" });
+  const lockRemaining = useCountdown(step.name === "locked" ? step.targetMs : null);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,13 +75,28 @@ export default function PartnerLoginPage() {
       });
       router.replace("/partner/dashboard");
     } catch (err) {
-      setStep({
-        name: "pin",
-        staff,
-        selected,
-        pin: "",
-        error: err instanceof ApiError ? err.message : t("pin.error"),
-      });
+      if (isStatus(err, 423)) {
+        setStep({ name: "locked", staff, targetMs: retryTargetMs(err), scope: errorDetail(err)?.scope });
+      } else if (isStatus(err, 429)) {
+        const secs = retryAfterSeconds(err);
+        setStep({
+          name: "pin",
+          staff,
+          selected,
+          pin: "",
+          error: secs != null ? tShared("rateLimitedTimed", { time: formatDuration(secs) }) : tShared("rateLimited"),
+        });
+      } else if (isStatus(err, 401)) {
+        setStep({ name: "pin", staff, selected, pin: "", error: t("pin.error") });
+      } else {
+        setStep({
+          name: "pin",
+          staff,
+          selected,
+          pin: "",
+          error: err instanceof ApiError ? err.message : t("pin.error"),
+        });
+      }
     }
   }
 
@@ -102,6 +125,58 @@ export default function PartnerLoginPage() {
         <p className="m-0 text-center text-[15px]" style={{ color: "var(--stop)" }}>
           {step.message}
         </p>
+      </AuthShell>
+    );
+  }
+
+  if (step.name === "locked") {
+    const stillLocked = lockRemaining > 0;
+    const time = formatDuration(lockRemaining);
+    const lockedMsg =
+      step.scope === "location"
+        ? t("pin.lockedLocation", { time })
+        : step.scope === "staff"
+          ? t("pin.lockedStaff", { time })
+          : t("pin.lockedGeneric", { time });
+    return (
+      <AuthShell>
+        <div className="text-center">
+          <span
+            className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl"
+            style={{
+              background: stillLocked ? "var(--stop-tint)" : "var(--go-tint)",
+              color: stillLocked ? "var(--stop)" : "var(--go)",
+            }}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" strokeWidth="1.7" />
+              <path
+                d={stillLocked ? "M8 11V8a4 4 0 0 1 8 0v3" : "M8 11V8a4 4 0 0 1 7.5-2"}
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+            </svg>
+          </span>
+          <h1
+            className="grotesk m-0 mt-5 text-[22px] font-extrabold"
+            style={{ color: "var(--ink)" }}
+          >
+            {t("pin.title")}
+          </h1>
+          <p
+            className="m-0 mt-2 text-[14.5px]"
+            style={{ color: stillLocked ? "var(--stop)" : "var(--go)" }}
+          >
+            {stillLocked ? lockedMsg : tShared("tryAgainNow")}
+          </p>
+          <button
+            onClick={() => setStep({ name: "picking", staff: step.staff })}
+            className="mono mt-5 inline-block text-[13px] font-bold underline"
+            style={{ color: "var(--navy)" }}
+          >
+            {t("pin.back")}
+          </button>
+        </div>
       </AuthShell>
     );
   }

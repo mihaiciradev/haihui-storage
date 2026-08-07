@@ -3,7 +3,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, isStatus, retryAfterSeconds } from "@/lib/api";
+import { formatDuration } from "@/lib/countdown";
 import { Link, useRouter } from "@/i18n/navigation";
 import AuthShell from "../../../components/AuthShell";
 
@@ -30,7 +31,12 @@ function VerifyContent() {
       .catch((err) => {
         if (cancelled) return;
         setStatus("error");
-        setError(err instanceof ApiError ? err.message : tShared("genericError"));
+        if (isStatus(err, 429)) {
+          const secs = retryAfterSeconds(err);
+          setError(secs != null ? tShared("rateLimitedTimed", { time: formatDuration(secs) }) : tShared("rateLimited"));
+        } else {
+          setError(err instanceof ApiError ? err.message : tShared("genericError"));
+        }
       });
 
     return () => {
