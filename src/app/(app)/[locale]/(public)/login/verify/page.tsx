@@ -7,6 +7,7 @@ import { api, ApiError, isStatus, retryAfterSeconds } from "@/lib/api";
 import { formatDuration } from "@/lib/countdown";
 import { Link, useRouter } from "@/i18n/navigation";
 import AuthShell from "../../../components/AuthShell";
+import Spinner from "../../../components/Spinner";
 
 function VerifyContent() {
   const t = useTranslations("traveler.verify");
@@ -47,11 +48,7 @@ function VerifyContent() {
 
   return (
     <div className="text-center">
-      {status === "verifying" && (
-        <p className="m-0 text-[15px]" style={{ color: "var(--ink-soft)" }}>
-          {t("verifying")}
-        </p>
-      )}
+      {status === "verifying" && <Spinner label={t("verifying")} />}
       {status === "success" && (
         <p className="m-0 text-[15px]" style={{ color: "var(--go)" }}>
           {t("success")}

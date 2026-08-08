@@ -6,6 +6,7 @@ import { api, isStatus, retryAfterSeconds } from "@/lib/api";
 import { formatDuration } from "@/lib/countdown";
 import { useRouter } from "@/i18n/navigation";
 import AuthShell from "./AuthShell";
+import Spinner from "./Spinner";
 
 type State = "checking" | "authorized" | "error";
 
@@ -77,9 +78,7 @@ export default function AuthGuard({
     <AuthShell>
       <div className="text-center">
         {state === "checking" ? (
-          <p className="m-0 text-[15px]" style={{ color: "var(--ink-soft)" }}>
-            {t("loading")}
-          </p>
+          <Spinner label={t("loading")} />
         ) : (
           <>
             <p className="m-0 text-[15px]" style={{ color: "var(--stop)" }}>

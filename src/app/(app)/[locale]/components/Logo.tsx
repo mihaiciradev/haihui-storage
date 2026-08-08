@@ -5,6 +5,12 @@ export default function Logo() {
       <span className="grotesk text-[14px] font-bold tracking-[-0.01em]" style={{ color: "var(--ink)" }}>
         Hai<span style={{ color: "var(--brass-deep)" }}>Hui</span>
       </span>
+      <span
+        className="mono text-[10px] font-medium uppercase tracking-[0.24em]"
+        style={{ color: "var(--ink-soft)" }}
+      >
+        Storage
+      </span>
     </div>
   );
 }

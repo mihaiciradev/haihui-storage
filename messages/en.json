@@ -10,6 +10,18 @@
     "rateLimitedTimed": "Too many attempts. Try again in {time}.",
     "tryAgainNow": "You can try again now."
   },
+  "common": {
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "delisted": "Delisted"
+    },
+    "itemTypes": {
+      "bag": "Bag",
+      "trolley": "Trolley",
+      "oversized": "Oversized"
+    }
+  },
   "traveler": {
     "login": {
       "eyebrow": "Your account",
@@ -56,6 +68,22 @@
     "dashboard": {
       "title": "You're signed in as a partner",
       "body": "Your location's activity will show up here soon."
+    },
+    "panel": {
+      "title": "Your location",
+      "loadError": "Couldn't load your location.",
+      "addressLabel": "Address",
+      "statusLabel": "Status",
+      "shareLabel": "Your share",
+      "itemsLabel": "Item types",
+      "hoursLabel": "Opening hours",
+      "strikesLabel": "Strikes",
+      "linksLabel": "Links",
+      "mapsLink": "Google Maps",
+      "reviewLink": "Google reviews",
+      "utmLabel": "UTM code",
+      "closed": "Closed",
+      "capacityUnit": "{count}/day"
     }
   },
   "admin": {
@@ -76,9 +104,62 @@
       "locked": "Too many wrong codes. Access is temporarily locked. Try again in {time}.",
       "startOver": "Start over"
     },
-    "dashboard": {
-      "title": "You're signed in as admin",
-      "body": "The admin panel will show up here soon."
+    "locations": {
+      "title": "Locations",
+      "subtitle": "Haihui locations in the platform.",
+      "new": "New location",
+      "empty": "No locations yet. Create the first one.",
+      "loadError": "Couldn't load the locations.",
+      "reload": "Reload",
+      "colName": "Name",
+      "colCity": "City",
+      "colStatus": "Status",
+      "colCreated": "Created"
+    },
+    "form": {
+      "title": "New location",
+      "back": "Back to locations",
+      "sectionLocation": "Location",
+      "sectionDetails": "Details",
+      "sectionItems": "Item types",
+      "sectionHours": "Opening hours",
+      "sectionOwner": "Owner",
+      "name": "Location name",
+      "citySlug": "City (slug)",
+      "citySlugHint": "Must match an existing city, e.g. \"brasov\".",
+      "address": "Address",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "descriptionRo": "Description (RO)",
+      "descriptionEn": "Description (EN)",
+      "googleMaps": "Google Maps link",
+      "googleReview": "Google review link",
+      "revenueShare": "Location's share (%)",
+      "itemType": "Type",
+      "capacity": "Capacity/day",
+      "addItem": "Add type",
+      "removeItem": "Remove",
+      "defaultHours": "Standard hours (08:00–20:00, every day)",
+      "open": "Opens",
+      "close": "Closes",
+      "ownerName": "Owner name",
+      "ownerPin": "Owner PIN (4-6 digits)",
+      "submit": "Create location",
+      "submitting": "Creating…",
+      "optional": "optional"
+    },
+    "token": {
+      "title": "Location created",
+      "subtitle": "The token below is shown only once.",
+      "tokenLabel": "Login QR token (location_login_token)",
+      "warning": "Copy it now — it can't be retrieved again. Encode it into the location's physical QR code.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "slugLabel": "Slug",
+      "utmLabel": "UTM code",
+      "ownerStaffLabel": "Owner staff ID",
+      "done": "Done, back to locations",
+      "print": "Print"
     }
   }
 }

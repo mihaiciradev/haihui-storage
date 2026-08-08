@@ -8,6 +8,7 @@ import { useCountdown, formatDuration } from "@/lib/countdown";
 import { useRouter } from "@/i18n/navigation";
 import AuthShell from "../../../components/AuthShell";
 import SubmitButton from "../../../components/SubmitButton";
+import Spinner from "../../../components/Spinner";
 
 interface StaffMember {
   id: string;
@@ -112,9 +113,7 @@ export default function PartnerLoginPage() {
   if (step.name === "loading" || step.name === "submitting") {
     return (
       <AuthShell>
-        <p className="m-0 text-center text-[15px]" style={{ color: "var(--ink-soft)" }}>
-          {tShared("loading")}
-        </p>
+        <Spinner />
       </AuthShell>
     );
   }

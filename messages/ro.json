@@ -10,6 +10,18 @@
     "rateLimitedTimed": "Prea multe încercări. Încearcă din nou în {time}.",
     "tryAgainNow": "Poți încerca din nou."
   },
+  "common": {
+    "status": {
+      "active": "Activă",
+      "paused": "În pauză",
+      "delisted": "Retrasă"
+    },
+    "itemTypes": {
+      "bag": "Geantă",
+      "trolley": "Troler",
+      "oversized": "Voluminos"
+    }
+  },
   "traveler": {
     "login": {
       "eyebrow": "Contul tău",
@@ -56,6 +68,22 @@
     "dashboard": {
       "title": "Ești autentificat ca partener",
       "body": "Activitatea locației tale va apărea aici curând."
+    },
+    "panel": {
+      "title": "Locația ta",
+      "loadError": "Nu am putut încărca locația ta.",
+      "addressLabel": "Adresă",
+      "statusLabel": "Status",
+      "shareLabel": "Partea ta",
+      "itemsLabel": "Tipuri de bagaje",
+      "hoursLabel": "Program",
+      "strikesLabel": "Avertismente",
+      "linksLabel": "Linkuri",
+      "mapsLink": "Google Maps",
+      "reviewLink": "Recenzii Google",
+      "utmLabel": "Cod UTM",
+      "closed": "Închis",
+      "capacityUnit": "{count}/zi"
     }
   },
   "admin": {
@@ -76,9 +104,62 @@
       "locked": "Prea multe coduri greșite. Accesul e blocat temporar. Încearcă din nou în {time}.",
       "startOver": "Reia de la început"
     },
-    "dashboard": {
-      "title": "Ești autentificat ca administrator",
-      "body": "Panoul de administrare va apărea aici curând."
+    "locations": {
+      "title": "Locații",
+      "subtitle": "Locațiile Haihui din platformă.",
+      "new": "Locație nouă",
+      "empty": "Nicio locație încă. Creează prima.",
+      "loadError": "Nu am putut încărca locațiile.",
+      "reload": "Reîncarcă",
+      "colName": "Nume",
+      "colCity": "Oraș",
+      "colStatus": "Status",
+      "colCreated": "Creat"
+    },
+    "form": {
+      "title": "Locație nouă",
+      "back": "Înapoi la locații",
+      "sectionLocation": "Locație",
+      "sectionDetails": "Detalii",
+      "sectionItems": "Tipuri de bagaje",
+      "sectionHours": "Program",
+      "sectionOwner": "Proprietar",
+      "name": "Numele locației",
+      "citySlug": "Oraș (slug)",
+      "citySlugHint": "Trebuie să corespundă unui oraș existent, ex. „brasov”.",
+      "address": "Adresă",
+      "lat": "Latitudine",
+      "lng": "Longitudine",
+      "descriptionRo": "Descriere (RO)",
+      "descriptionEn": "Descriere (EN)",
+      "googleMaps": "Link Google Maps",
+      "googleReview": "Link recenzii Google",
+      "revenueShare": "Partea locației (%)",
+      "itemType": "Tip",
+      "capacity": "Capacitate/zi",
+      "addItem": "Adaugă tip",
+      "removeItem": "Elimină",
+      "defaultHours": "Program standard (08:00–20:00, în fiecare zi)",
+      "open": "Deschide",
+      "close": "Închide",
+      "ownerName": "Numele proprietarului",
+      "ownerPin": "PIN proprietar (4-6 cifre)",
+      "submit": "Creează locația",
+      "submitting": "Se creează…",
+      "optional": "opțional"
+    },
+    "token": {
+      "title": "Locație creată",
+      "subtitle": "Codul de mai jos este afișat o singură dată.",
+      "tokenLabel": "Cod QR de conectare (location_login_token)",
+      "warning": "Copiază-l acum — nu va mai putea fi recuperat. Encodează-l în codul QR fizic al locației.",
+      "copy": "Copiază",
+      "copied": "Copiat",
+      "slugLabel": "Slug",
+      "utmLabel": "Cod UTM",
+      "ownerStaffLabel": "ID proprietar",
+      "done": "Gata, înapoi la locații",
+      "print": "Printează"
     }
   }
 }
