@@ -17,6 +17,7 @@ function statusColor(status: LocationStatus): { bg: string; fg: string } {
 function LocationsList() {
   const t = useTranslations("admin.locations");
   const tStatus = useTranslations("common.status");
+  const tGuide = useTranslations("guide");
   const locale = useLocale();
   const { state, reload } = useApiQuery<LocationSummary[]>("/admin/locations");
 
@@ -34,13 +35,22 @@ function LocationsList() {
             {t("subtitle")}
           </p>
         </div>
-        <Link
-          href="/admin/new"
-          className="grotesk rounded-xl px-5 py-2.5 text-[14px] font-bold text-white"
-          style={{ background: "var(--navy)" }}
-        >
-          + {t("new")}
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/admin/guide"
+            className="mono text-[13px] font-bold underline"
+            style={{ color: "var(--navy)" }}
+          >
+            {tGuide("link")}
+          </Link>
+          <Link
+            href="/admin/new"
+            className="grotesk rounded-xl px-5 py-2.5 text-[14px] font-bold text-white"
+            style={{ background: "var(--navy)" }}
+          >
+            + {t("new")}
+          </Link>
+        </div>
       </div>
 
       {state.status === "loading" && (

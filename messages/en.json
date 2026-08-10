@@ -22,6 +22,47 @@
       "oversized": "Oversized"
     }
   },
+  "guide": {
+    "pageTitleAdmin": "Guide",
+    "pageTitleOwner": "How it works",
+    "introAdmin": "How Haihui works, end to end — for you and for your partners.",
+    "introOwner": "Everything you need to know as a Haihui partner.",
+    "back": "Back",
+    "link": "How it works",
+    "traveler": {
+      "title": "How a traveler uses Haihui",
+      "subtitle": "In short: book online, drop the bag, explore freely.",
+      "steps": [
+        { "title": "Finds a Haihui shop", "body": "Finds a nearby partner on the map and sees its hours and accepted bag types." },
+        { "title": "Books online and pays", "body": "Picks the time and number of bags, pays in the app, and gets a booking QR code." },
+        { "title": "Brings the bag to the shop", "body": "Comes to the chosen partner and shows the QR code on their phone." },
+        { "title": "Explores hands-free", "body": "The bag stays safe with the partner while the traveler enjoys the city." },
+        { "title": "Picks the bag back up", "body": "Returns, shows the QR again, and gets the bag back." }
+      ]
+    },
+    "owner": {
+      "title": "How it works for you, as a partner",
+      "subtitle": "Scan a code, keep the bag, earn your share.",
+      "steps": [
+        { "title": "Sign in", "body": "Scan the Haihui QR at your counter, pick your name, and enter your PIN." },
+        { "title": "Receive the traveler", "body": "When they arrive with a booking, scan the QR on their phone and take a photo of the bag as proof." },
+        { "title": "Store the bag", "body": "Put the bag in your back area, away from customers." },
+        { "title": "Return it at pickup", "body": "When the traveler returns, scan again and hand the bag back." },
+        { "title": "Track everything in your dashboard", "body": "See active bags and your earnings anytime in your location panel." }
+      ]
+    },
+    "admin": {
+      "title": "How to onboard a new partner",
+      "subtitle": "For admins: from creation to the owner's first sign-in.",
+      "steps": [
+        { "title": "Create the location", "body": "In \"New location\", fill in the address, hours, item types, and the owner's name + PIN." },
+        { "title": "Copy the login token", "body": "At the end you get the login QR token — shown only once. Copy it right away." },
+        { "title": "Encode it into the physical QR", "body": "Put the token into a QR code the partner keeps at the counter." },
+        { "title": "Give the owner their PIN", "body": "The owner uses the PIN you set to sign in." },
+        { "title": "The owner signs in", "body": "They scan the QR, pick their name, enter the PIN, and see their panel." }
+      ]
+    }
+  },
   "traveler": {
     "login": {
       "eyebrow": "Your account",

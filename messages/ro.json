@@ -22,6 +22,47 @@
       "oversized": "Voluminos"
     }
   },
+  "guide": {
+    "pageTitleAdmin": "Ghid",
+    "pageTitleOwner": "Cum funcționează",
+    "introAdmin": "Cum funcționează Haihui, de la un capăt la altul — pentru tine și pentru partenerii tăi.",
+    "introOwner": "Tot ce trebuie să știi ca partener Haihui.",
+    "back": "Înapoi",
+    "link": "Cum funcționează",
+    "traveler": {
+      "title": "Cum folosește un turist Haihui",
+      "subtitle": "Pe scurt: rezervă online, lasă bagajul, se plimbă liber.",
+      "steps": [
+        { "title": "Găsește un magazin Haihui", "body": "Caută pe hartă un partener din apropiere și vede programul și tipurile de bagaje acceptate." },
+        { "title": "Rezervă online și plătește", "body": "Alege intervalul și numărul de bagaje, plătește în aplicație și primește un cod QR de rezervare." },
+        { "title": "Aduce bagajul la magazin", "body": "Vine la partenerul ales și arată codul QR de pe telefon." },
+        { "title": "Se plimbă fără bagaj", "body": "Bagajul stă în siguranță la partener cât timp turistul se bucură de oraș." },
+        { "title": "Ridică bagajul", "body": "Se întoarce, arată din nou codul QR și își primește bagajul înapoi." }
+      ]
+    },
+    "owner": {
+      "title": "Cum funcționează pentru tine, ca partener",
+      "subtitle": "Scanezi un cod, păstrezi bagajul, încasezi partea ta.",
+      "steps": [
+        { "title": "Conectează-te", "body": "Scanează codul QR Haihui de la tejghea, alege-ți numele și introdu PIN-ul." },
+        { "title": "Primește turistul", "body": "Când vine cu rezervarea, scanezi codul QR de pe telefonul lui și faci o poză bagajului ca dovadă." },
+        { "title": "Depozitează bagajul", "body": "Pui bagajul în zona ta din spate, departe de clienți." },
+        { "title": "Predă la ridicare", "body": "Când turistul se întoarce, scanezi din nou și îi dai bagajul înapoi." },
+        { "title": "Urmărește tot în panou", "body": "Vezi bagajele active și câștigurile tale oricând, din panoul locației." }
+      ]
+    },
+    "admin": {
+      "title": "Cum adaugi un partener nou",
+      "subtitle": "Pentru administratori: de la creare la primul login al proprietarului.",
+      "steps": [
+        { "title": "Creează locația", "body": "Din „Locație nouă” completezi adresa, programul, tipurile de bagaje și numele + PIN-ul proprietarului." },
+        { "title": "Copiază codul de conectare", "body": "La final primești codul QR de conectare — afișat o singură dată. Copiază-l imediat." },
+        { "title": "Encodează-l în codul QR fizic", "body": "Pui codul într-un cod QR pe care partenerul îl ține la tejghea." },
+        { "title": "Dă proprietarului PIN-ul", "body": "Proprietarul folosește PIN-ul setat de tine ca să se conecteze." },
+        { "title": "Proprietarul se conectează", "body": "Scanează QR-ul, își alege numele, introduce PIN-ul și își vede panoul." }
+      ]
+    }
+  },
   "traveler": {
     "login": {
       "eyebrow": "Contul tău",

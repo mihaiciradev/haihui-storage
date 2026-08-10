@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { isStatus } from "@/lib/api";
 import { useApiQuery } from "@/lib/useApiQuery";
 import {
@@ -39,6 +40,7 @@ function OwnerPanel() {
   const tStatus = useTranslations("common.status");
   const tItems = useTranslations("common.itemTypes");
   const tShared = useTranslations("shared");
+  const tGuide = useTranslations("guide");
   const locale = useLocale();
   const { state, reload } = useApiQuery<PartnerLocation>("/partner/location");
 
@@ -57,6 +59,13 @@ function OwnerPanel() {
           <p className="m-0 mt-2 text-[14.5px]" style={{ color: "var(--ink-soft)" }}>
             {tDash("body")}
           </p>
+          <Link
+            href="/partner/guide"
+            className="mono mt-4 inline-block text-[13px] font-bold underline"
+            style={{ color: "var(--navy)" }}
+          >
+            {tGuide("link")} →
+          </Link>
         </div>
       );
     }
@@ -93,6 +102,14 @@ function OwnerPanel() {
           {statusLabel}
         </span>
       </div>
+
+      <Link
+        href="/partner/guide"
+        className="mono mt-2 inline-block text-[13px] font-bold underline"
+        style={{ color: "var(--navy)" }}
+      >
+        {tGuide("link")} →
+      </Link>
 
       <div className="mt-6">
         <Row label={t("addressLabel")}>
