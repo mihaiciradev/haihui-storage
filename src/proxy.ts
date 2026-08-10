@@ -1,15 +1,16 @@
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
-// Route protection is NOT done here. The session cookies are set by the API on a
-// different registrable domain (haihui-api.fly.dev) with SameSite=None; Secure,
-// so they are only ever sent to the API — never to this frontend origin. The
-// edge middleware therefore can neither read nor forward them, and a presence
-// check here would wrongly bounce authenticated users in production.
+// Route protection runs client-side (components/AuthGuard calls the matching
+// /me endpoint with `credentials: "include"`), NOT in this middleware.
 //
-// Instead, each protected page validates the session in the browser against the
-// matching /me endpoint via components/AuthGuard, where `credentials: "include"`
-// attaches the API cookie. This middleware only handles i18n locale routing.
+// The API (api.haihuistorage.ro) is now a same-site subdomain of the frontend
+// (www.haihuistorage.ro), so its cookies are no longer blocked as third-party.
+// But it's still a separate origin, and whether the session cookie reaches this
+// edge — which is what a server-side check would need — depends on the cookie's
+// Domain attribute: only if the API sets `Domain=.haihuistorage.ro` would the
+// frontend origin receive it. Until that's the case, validation stays in the
+// browser. This middleware only handles i18n locale routing.
 export const proxy = createIntlMiddleware(routing);
 
 export const config = {

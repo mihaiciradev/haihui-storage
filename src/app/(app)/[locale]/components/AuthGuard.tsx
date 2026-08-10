@@ -14,11 +14,11 @@ type State = "checking" | "authorized" | "error";
  * Client-side session gate. Calls the given `/me` endpoint with the browser's
  * credentials and only renders `children` once the API confirms a valid session.
  *
- * Why this runs in the browser and not in proxy.ts: the session cookies are set
- * by the API on a different registrable domain (haihui-api.fly.dev), so they are
- * never sent to the frontend origin — the edge middleware can neither read nor
- * forward them. The browser attaches them only on credentialed calls to the API,
- * which is exactly what `api.get` does (`credentials: "include"`).
+ * Why this runs in the browser and not in proxy.ts: the API (api.haihuistorage.ro)
+ * is a same-site subdomain of the frontend but still a separate origin, and its
+ * session cookie isn't guaranteed to reach the frontend edge (that depends on the
+ * cookie's Domain attribute). The browser attaches it on credentialed calls to the
+ * API regardless, which is exactly what `api.get` does (`credentials: "include"`).
  *
  * Note: `children` are placeholder screens today. Once these pages render real
  * per-user data, fetch that data *after* the /me check (or behind its own
