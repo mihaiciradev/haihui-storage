@@ -155,7 +155,15 @@
       "colName": "Name",
       "colCity": "City",
       "colStatus": "Status",
-      "colCreated": "Created"
+      "colCreated": "Created",
+      "colActions": "Actions",
+      "rotate": "Rotate QR",
+      "rotateConfirm": "Rotate the QR for “{name}”? The old code will stop working.",
+      "rotateTitle": "New QR code",
+      "rotateWarning": "The old QR code no longer works. Replace it at the shop.",
+      "rotating": "Rotating…",
+      "close": "Close",
+      "cancel": "Cancel"
     },
     "form": {
       "title": "New location",
@@ -200,7 +208,10 @@
       "utmLabel": "UTM code",
       "ownerStaffLabel": "Owner staff ID",
       "done": "Done, back to locations",
-      "print": "Print"
+      "print": "Print",
+      "qrLabel": "Vendor QR code",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied"
     }
   }
 }

@@ -69,16 +69,42 @@ export default function Home() {
       <Header />
 
       <main className="relative mx-auto flex w-full max-w-[900px] flex-1 flex-col items-center justify-center gap-14 px-5 py-12 sm:px-8">
-        <div className="max-w-[600px] text-center">
+        {/* Under-construction banner */}
+        <div
+          className="w-full overflow-hidden rounded-3xl px-6 py-10 text-center sm:px-12 sm:py-14"
+          style={{ background: "var(--navy)", boxShadow: "var(--shadow)" }}
+        >
           <span
-            className="mono inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[13px] font-bold uppercase tracking-[0.2em]"
-            style={{ background: "var(--brass-tint)", color: "var(--brass-deep)" }}
+            className="mono inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em]"
+            style={{ background: "rgba(255,255,255,0.12)", color: "var(--brass)" }}
           >
-            <span className="h-2 w-2 rounded-full" style={{ background: "var(--brass-deep)" }} />
-            În curând
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path
+                d="M20.5 4.5a4 4 0 0 1-5.2 5.2l-7.6 7.6a2 2 0 0 1-2.8-2.8l7.6-7.6a4 4 0 0 1 5.2-5.2l-2.4 2.4 1.2 2.8 2.8 1.2 2.4-2.4Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Site în construcție
           </span>
+          <p
+            className="grotesk m-0 mt-5 font-extrabold leading-[1.0] tracking-[-0.02em] text-white"
+            style={{ fontSize: "clamp(40px, 8.5vw, 78px)" }}
+          >
+            Disponibil în curând
+          </p>
+          <p
+            className="m-0 mx-auto mt-4 max-w-[46ch]"
+            style={{ fontSize: "clamp(15px, 2.4vw, 19px)", color: "rgba(255,255,255,0.82)" }}
+          >
+            Construim platforma Haihui Storage chiar acum. Revino curând — aproape am terminat.
+          </p>
+        </div>
+
+        <div className="max-w-[600px] text-center">
           <h1
-            className="grotesk m-0 mt-6 font-extrabold leading-[1.03] tracking-[-0.02em]"
+            className="grotesk m-0 font-extrabold leading-[1.03] tracking-[-0.02em]"
             style={{ fontSize: "clamp(34px, 5.6vw, 54px)", color: "var(--ink)" }}
           >
             Lasă bagajul.

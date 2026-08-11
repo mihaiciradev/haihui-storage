@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { CreatedLocation } from "@/lib/locations";
+import VendorQr from "./VendorQr";
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
@@ -92,6 +93,10 @@ export default function TokenReveal({
         <p className="m-0 mt-4 text-[13px] font-medium" style={{ color: "var(--stop)" }}>
           {t("warning")}
         </p>
+      </div>
+
+      <div className="mt-6">
+        <VendorQr token={result.location_login_token} />
       </div>
 
       <div className="mt-6">

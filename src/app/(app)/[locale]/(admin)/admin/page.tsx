@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useApiQuery } from "@/lib/useApiQuery";
@@ -7,6 +8,7 @@ import { formatDate, type LocationStatus, type LocationSummary } from "@/lib/loc
 import AuthGuard from "../../components/AuthGuard";
 import PanelShell from "../../components/PanelShell";
 import Spinner from "../../components/Spinner";
+import RotateTokenModal from "../../components/RotateTokenModal";
 
 function statusColor(status: LocationStatus): { bg: string; fg: string } {
   if (status === "active") return { bg: "var(--go-tint)", fg: "var(--go)" };
@@ -20,6 +22,7 @@ function LocationsList() {
   const tGuide = useTranslations("guide");
   const locale = useLocale();
   const { state, reload } = useApiQuery<LocationSummary[]>("/admin/locations");
+  const [rotate, setRotate] = useState<{ id: string; name: string } | null>(null);
 
   const statusLabel = (s: LocationStatus) =>
     s === "active" ? tStatus("active") : s === "paused" ? tStatus("paused") : tStatus("delisted");
@@ -97,6 +100,12 @@ function LocationsList() {
                     {h}
                   </th>
                 ))}
+                <th
+                  className="grotesk px-4 py-3 text-right text-[11.5px] font-bold uppercase tracking-[0.04em] text-white"
+                  style={{ background: "var(--navy)" }}
+                >
+                  <span className="sr-only">{t("colActions")}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -129,12 +138,30 @@ function LocationsList() {
                     >
                       {formatDate(loc.created_at, locale)}
                     </td>
+                    <td className="px-4 py-3 text-right" style={{ borderTop: "1px solid var(--rule-soft)" }}>
+                      <button
+                        type="button"
+                        onClick={() => setRotate({ id: loc.id, name: loc.name })}
+                        className="mono whitespace-nowrap text-[12.5px] font-bold underline"
+                        style={{ color: "var(--navy)" }}
+                      >
+                        {t("rotate")}
+                      </button>
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
+      )}
+
+      {rotate && (
+        <RotateTokenModal
+          locationId={rotate.id}
+          locationName={rotate.name}
+          onClose={() => setRotate(null)}
+        />
       )}
     </div>
   );

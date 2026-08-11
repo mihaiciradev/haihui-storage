@@ -155,7 +155,15 @@
       "colName": "Nume",
       "colCity": "Oraș",
       "colStatus": "Status",
-      "colCreated": "Creat"
+      "colCreated": "Creat",
+      "colActions": "Acțiuni",
+      "rotate": "Rotește QR",
+      "rotateConfirm": "Rotești codul QR pentru „{name}”? Codul vechi nu va mai funcționa.",
+      "rotateTitle": "Cod QR nou",
+      "rotateWarning": "Codul QR vechi nu mai funcționează. Înlocuiește-l la magazin.",
+      "rotating": "Se rotește…",
+      "close": "Închide",
+      "cancel": "Anulează"
     },
     "form": {
       "title": "Locație nouă",
@@ -200,7 +208,10 @@
       "utmLabel": "Cod UTM",
       "ownerStaffLabel": "ID proprietar",
       "done": "Gata, înapoi la locații",
-      "print": "Printează"
+      "print": "Printează",
+      "qrLabel": "Cod QR pentru vânzător",
+      "copyLink": "Copiază linkul",
+      "linkCopied": "Link copiat"
     }
   }
 }
