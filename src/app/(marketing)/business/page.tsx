@@ -4,7 +4,7 @@ import Header from "../components/Header";
 export const metadata: Metadata = {
   title: "Deveniți partener Haihui Storage",
   description:
-    "Transformați spațiul nefolosit din magazinul sau pensiunea dvs. într-un venit extra, fără nicio investiție. Păstrați 40% din fiecare bagaj depozitat.",
+    "Transformați spațiul nefolosit din magazinul sau pensiunea dvs. într-un venit extra, fără nicio investiție. Păstrați 70% din fiecare bagaj depozitat.",
   alternates: {
     canonical: "/business",
   },
@@ -40,9 +40,9 @@ const timeline = [
 ];
 
 const pricing = [
-  { type: "Geantă / bagaj de mână", price: "16 lei/zi", cut: "6,40 lei" },
-  { type: "Troler / rucsac mare", price: "29 lei/zi", cut: "11,60 lei" },
-  { type: "Bicicletă / voluminos", price: "39 lei/zi", cut: "15,60 lei" },
+  { type: "Geantă / bagaj de mână", price: "16 lei/zi", cut: "11,20 lei" },
+  { type: "Troler / rucsac mare", price: "29 lei/zi", cut: "20,30 lei" },
+  { type: "Bicicletă / voluminos", price: "39 lei/zi", cut: "27,30 lei" },
 ];
 
 const reasons = [
@@ -187,7 +187,7 @@ export default function BusinessPage() {
               style={{ color: "var(--ink-soft)", fontSize: "15.5px" }}
             >
               Vă aducem călători care au nevoie să lase bagajul câteva ore.
-              Scanați un cod, depozitați bagajul și păstrați 40% din fiecare
+              Scanați un cod, depozitați bagajul și păstrați 70% din fiecare
               rezervare.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
@@ -243,7 +243,7 @@ export default function BusinessPage() {
                 className="grotesk m-0 mt-3 font-extrabold"
                 style={{ fontSize: "32px", color: "var(--ink)" }}
               >
-                de la 700 lei
+                de la 1.200 lei
               </p>
               <p
                 className="mono m-0 mt-1 text-[11px]"
@@ -323,7 +323,7 @@ export default function BusinessPage() {
                 Cât câștigați
               </h2>
               <p className="m-0 mt-1" style={{ color: "var(--ink-soft)" }}>
-                40% din fiecare bagaj depozitat la dvs., indiferent de tip.
+                70% din fiecare bagaj depozitat la dvs., indiferent de tip.
               </p>
             </div>
           </div>
@@ -405,7 +405,7 @@ export default function BusinessPage() {
                       className="mono px-4 py-3 text-right text-[15px] font-extrabold"
                       style={{ color: "var(--brass-deep)" }}
                     >
-                      40%
+                      70%
                     </td>
                   </tr>
                 </tbody>
@@ -443,7 +443,7 @@ export default function BusinessPage() {
                 className="grotesk m-0 mt-2 font-extrabold leading-none"
                 style={{ fontSize: "30px", color: "var(--ink)" }}
               >
-                de la 700 lei
+                de la 1.200 lei
                 <span
                   className="text-[15px] font-medium"
                   style={{ color: "var(--ink-soft)" }}
