@@ -108,3 +108,134 @@ export function formatDate(iso: string, locale: string): string {
     ? iso
     : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(d);
 }
+
+/** Amount in RON → localized currency string. */
+export function formatRon(amount: number, locale: string): string {
+  return new Intl.NumberFormat(locale === "en" ? "en" : "ro", {
+    style: "currency",
+    currency: "RON",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+/* ---- Public traveler-facing endpoints (no auth) ---- */
+
+/** Row of GET /locations. */
+export interface PublicLocationSummary {
+  id: string;
+  name: string;
+  slug: string;
+  city_slug: string;
+  city_name_ro: string;
+  city_name_en: string;
+  from_price_ron: number;
+  photos: string[];
+}
+
+export interface PublicItemType {
+  item_type: string;
+  price_ron: number;
+  daily_capacity: number;
+}
+
+/** GET /locations/{slug}. */
+export interface PublicLocation {
+  id: string;
+  name: string;
+  slug: string;
+  city_slug: string;
+  city_name_ro: string;
+  city_name_en: string;
+  address: string;
+  lat: number;
+  lng: number;
+  description_ro: string | null;
+  description_en: string | null;
+  photos: string[];
+  status: LocationStatus;
+  utm_code: string;
+  google_maps_url: string | null;
+  google_review_url: string | null;
+  item_types: PublicItemType[];
+  hours: LocationHours[];
+}
+
+export function localizedCityName(
+  loc: { city_name_ro: string; city_name_en: string },
+  locale: string,
+): string {
+  return locale === "en" ? loc.city_name_en : loc.city_name_ro;
+}
+
+export function localizedDescription(
+  loc: { description_ro: string | null; description_en: string | null },
+  locale: string,
+): string | null {
+  return locale === "en"
+    ? loc.description_en ?? loc.description_ro
+    : loc.description_ro ?? loc.description_en;
+}
+
+/* ---- Bookings (public, guest checkout) ---- */
+
+export interface BookingItem {
+  item_type: string;
+  qty: number;
+  unit_price_snapshot: number;
+}
+
+export interface CreateBookingInput {
+  location_slug: string;
+  storage_date: string; // YYYY-MM-DD
+  items: { item_type: string; qty: number }[];
+  guest_email: string;
+  guest_phone: string;
+  source?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  locale?: string;
+}
+
+/** POST /bookings 201 response. */
+export interface CreatedBooking {
+  code: string;
+  booking_token: string;
+  status: string;
+  storage_date: string;
+  amount_total: number;
+  currency: string;
+  items: BookingItem[];
+}
+
+/** GET /bookings/{token}. */
+export interface Booking {
+  code: string;
+  status: string;
+  storage_date: string;
+  amount_total: number;
+  currency: string;
+  items: BookingItem[];
+  location_name: string;
+  location_address: string;
+  location_slug: string;
+  created_at: string;
+}
+
+/** Today's date as YYYY-MM-DD (local). */
+export function todayISO(): string {
+  const d = new Date();
+  const m = `${d.getMonth() + 1}`.padStart(2, "0");
+  const day = `${d.getDate()}`.padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+/** YYYY-MM-DD `days` from today (local). */
+export function isoPlusDays(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const m = `${d.getMonth() + 1}`.padStart(2, "0");
+  const day = `${d.getDate()}`.padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}

@@ -213,5 +213,53 @@
       "copyLink": "Copiază linkul",
       "linkCopied": "Link copiat"
     }
+  },
+  "book": {
+    "entryCta": "Rezervă-ți locul de bagaje",
+    "browse": {
+      "title": "Găsește un magazin",
+      "subtitle": "Alege un partener Haihui și lasă-ți bagajul câteva ore.",
+      "cityAll": "Toate orașele",
+      "empty": "Niciun magazin disponibil momentan.",
+      "loadError": "Nu am putut încărca magazinele.",
+      "from": "de la",
+      "perDay": "/ zi"
+    },
+    "location": {
+      "back": "Toate magazinele",
+      "loadError": "Nu am putut încărca magazinul.",
+      "notFound": "Magazinul nu a fost găsit.",
+      "hoursLabel": "Program",
+      "closed": "Închis",
+      "viewMap": "Vezi pe hartă",
+      "viewReviews": "Recenzii Google"
+    },
+    "form": {
+      "title": "Rezervă-ți locul",
+      "dateLabel": "Data",
+      "itemsLabel": "Ce lași?",
+      "emailLabel": "Email",
+      "phoneLabel": "Telefon",
+      "totalLabel": "Total",
+      "submit": "Rezervă",
+      "submitting": "Se rezervă…",
+      "emptyItems": "Alege cel puțin un bagaj.",
+      "perDay": "/ zi",
+      "note": "Fără plată online acum. Confirmi pe loc la magazin și primești un email cu rezervarea."
+    },
+    "status": {
+      "title": "Rezervare confirmată",
+      "loadError": "Nu am putut încărca rezervarea.",
+      "notFound": "Rezervarea nu a fost găsită.",
+      "codeLabel": "Cod",
+      "stateLabel": "Status",
+      "dateLabel": "Data",
+      "itemsLabel": "Bagaje",
+      "totalLabel": "Total",
+      "locationLabel": "Magazin",
+      "confirmed": "Confirmată",
+      "savedNote": "Salvează acest link. E dovada rezervării tale.",
+      "viewLocation": "Vezi magazinul"
+    }
   }
 }

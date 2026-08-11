@@ -19,6 +19,9 @@ export const config = {
     "/partner/:path*",
     "/admin/:path*",
     "/cont/:path*",
+    "/l",
+    "/l/:path*",
+    "/booking/:path*",
     "/en/:path*",
   ],
 };

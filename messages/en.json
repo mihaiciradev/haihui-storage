@@ -213,5 +213,53 @@
       "copyLink": "Copy link",
       "linkCopied": "Link copied"
     }
+  },
+  "book": {
+    "entryCta": "Book luggage storage",
+    "browse": {
+      "title": "Find a shop",
+      "subtitle": "Pick a Haihui partner and drop your bag for a few hours.",
+      "cityAll": "All cities",
+      "empty": "No shops available right now.",
+      "loadError": "Couldn't load the shops.",
+      "from": "from",
+      "perDay": "/ day"
+    },
+    "location": {
+      "back": "All shops",
+      "loadError": "Couldn't load the shop.",
+      "notFound": "Shop not found.",
+      "hoursLabel": "Opening hours",
+      "closed": "Closed",
+      "viewMap": "View on map",
+      "viewReviews": "Google reviews"
+    },
+    "form": {
+      "title": "Book your spot",
+      "dateLabel": "Date",
+      "itemsLabel": "What are you leaving?",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "totalLabel": "Total",
+      "submit": "Book",
+      "submitting": "Booking…",
+      "emptyItems": "Pick at least one bag.",
+      "perDay": "/ day",
+      "note": "No online payment for now. You confirm on the spot at the shop and get a booking email."
+    },
+    "status": {
+      "title": "Booking confirmed",
+      "loadError": "Couldn't load the booking.",
+      "notFound": "Booking not found.",
+      "codeLabel": "Code",
+      "stateLabel": "Status",
+      "dateLabel": "Date",
+      "itemsLabel": "Bags",
+      "totalLabel": "Total",
+      "locationLabel": "Shop",
+      "confirmed": "Confirmed",
+      "savedNote": "Save this link. It's proof of your booking.",
+      "viewLocation": "View the shop"
+    }
   }
 }
