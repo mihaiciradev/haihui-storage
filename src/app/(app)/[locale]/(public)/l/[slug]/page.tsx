@@ -1,12 +1,17 @@
 "use client";
 
-import { Suspense, useMemo, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { api, ApiError, isStatus, retryAfterSeconds } from "@/lib/api";
 import { formatDuration } from "@/lib/countdown";
 import { useApiQuery } from "@/lib/useApiQuery";
 import { Link, useRouter } from "@/i18n/navigation";
+import {
+  clearPendingBooking,
+  readPendingBooking,
+  savePendingBooking,
+} from "@/lib/pendingBooking";
 import {
   formatRon,
   isoPlusDays,
@@ -25,10 +30,7 @@ import Spinner from "../../../components/Spinner";
 import FormField from "../../../components/FormField";
 import SubmitButton from "../../../components/SubmitButton";
 
-function itemLabelFactory(t: (k: string) => string) {
-  return (it: string) =>
-    it === "bag" ? t("bag") : it === "trolley" ? t("trolley") : it === "oversized" ? t("oversized") : it;
-}
+type Phase = "form" | "sent" | "booking";
 
 function BookingForm({ loc }: { loc: PublicLocation }) {
   const t = useTranslations("book.form");
@@ -37,41 +39,92 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const itemLabel = itemLabelFactory(tItems);
+
+  const me = useApiQuery<{ email: string }>("/auth/me");
+  const loggedIn = me.state.status === "success";
+  const meEmail = me.state.status === "success" ? me.state.data.email : "";
 
   const [date, setDate] = useState(todayISO());
   const [qty, setQty] = useState<Record<string, number>>({});
-  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [email, setEmail] = useState("");
+  const [phase, setPhase] = useState<Phase>("form");
+  const [forceVerify, setForceVerify] = useState(false);
   const [error, setError] = useState("");
+  const [resumed, setResumed] = useState(false);
+
+  const itemLabel = (it: string) =>
+    it === "bag" ? tItems("bag") : it === "trolley" ? tItems("trolley") : it === "oversized" ? tItems("oversized") : it;
+
+  const showEmail = !loggedIn || forceVerify;
 
   const total = useMemo(
     () => loc.item_types.reduce((sum, it) => sum + (qty[it.item_type] ?? 0) * it.price_ron, 0),
     [loc.item_types, qty],
   );
 
-  function setItemQty(type: string, next: number) {
-    setQty((prev) => ({ ...prev, [type]: next }));
+  // Pre-fill from a pending booking (traveler returning after verifying email).
+  useEffect(() => {
+    const pending = readPendingBooking();
+    if (pending && pending.location_slug === loc.slug) {
+      setDate(pending.storage_date);
+      setPhone(pending.guest_phone);
+      const next: Record<string, number> = {};
+      pending.items.forEach((i) => {
+        next[i.item_type] = i.qty;
+      });
+      setQty(next);
+    }
+  }, [loc.slug]);
+
+  function mapError(err: unknown): string {
+    if (isStatus(err, 429)) {
+      const secs = retryAfterSeconds(err);
+      return secs != null ? tShared("rateLimitedTimed", { time: formatDuration(secs) }) : tShared("rateLimited");
+    }
+    return err instanceof ApiError ? err.message : tShared("genericError");
   }
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
+  async function completeBooking(payload: CreateBookingInput) {
+    setPhase("booking");
+    setError("");
+    try {
+      const res = await api.post<CreatedBooking>("/bookings", payload);
+      clearPendingBooking();
+      router.push(`/booking/${res.booking_token}`);
+    } catch (err) {
+      if (isStatus(err, 401)) {
+        // Session gone — fall back to email verification.
+        setForceVerify(true);
+        setPhase("form");
+        setError("");
+        return;
+      }
+      clearPendingBooking();
+      setPhase("form");
+      setError(mapError(err));
+    }
+  }
+
+  // Once signed in with a matching pending booking, finish it automatically.
+  useEffect(() => {
+    if (me.state.status !== "success" || resumed) return;
+    const pending = readPendingBooking();
+    if (pending && pending.location_slug === loc.slug) {
+      setResumed(true);
+      completeBooking(pending);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [me.state.status]);
+
+  function buildPayload(): CreateBookingInput {
     const items = loc.item_types
       .filter((it) => (qty[it.item_type] ?? 0) > 0)
-      .map((it) => ({ item_type: it.item_type, qty: qty[it.item_type] }));
-    if (items.length === 0) {
-      setError(t("emptyItems"));
-      return;
-    }
-    setSubmitting(true);
-    setError("");
-
+      .map((it) => ({ item_type: it.item_type, qty: qty[it.item_type] ?? 0 }));
     const payload: CreateBookingInput = {
       location_slug: loc.slug,
       storage_date: date,
       items,
-      guest_email: email.trim(),
       guest_phone: phone.trim(),
       locale,
     };
@@ -83,21 +136,66 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
     if (utmSource) payload.utm_source = utmSource;
     if (utmMedium) payload.utm_medium = utmMedium;
     if (utmCampaign) payload.utm_campaign = utmCampaign;
+    return payload;
+  }
 
-    try {
-      const res = await api.post<CreatedBooking>("/bookings", payload);
-      router.push(`/booking/${res.booking_token}`);
-    } catch (err) {
-      let msg: string;
-      if (isStatus(err, 429)) {
-        const secs = retryAfterSeconds(err);
-        msg = secs != null ? tShared("rateLimitedTimed", { time: formatDuration(secs) }) : tShared("rateLimited");
-      } else {
-        msg = err instanceof ApiError ? err.message : tShared("genericError");
-      }
-      setError(msg);
-      setSubmitting(false);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const payload = buildPayload();
+    if (payload.items.length === 0) {
+      setError(t("emptyItems"));
+      return;
     }
+    setError("");
+
+    if (loggedIn && !forceVerify) {
+      completeBooking(payload);
+      return;
+    }
+
+    // Not signed in: stash the booking, send a magic link, resume after verify.
+    if (!email.trim()) {
+      setError(t("needEmail"));
+      return;
+    }
+    savePendingBooking(payload);
+    setPhase("sent");
+    try {
+      await api.post("/auth/magic-link", { email: email.trim() });
+    } catch (err) {
+      setPhase("form");
+      setError(mapError(err));
+    }
+  }
+
+  if (phase === "booking") {
+    return (
+      <div className="rounded-2xl border-[1.5px] p-6" style={{ borderColor: "var(--rule)", background: "var(--surface)" }}>
+        <Spinner label={t("completing")} />
+      </div>
+    );
+  }
+
+  if (phase === "sent") {
+    return (
+      <div
+        className="rounded-2xl border-[1.5px] p-7 text-center"
+        style={{ borderColor: "var(--rule)", background: "var(--surface)", boxShadow: "var(--shadow)" }}
+      >
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: "var(--navy-tint)", color: "var(--navy)" }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
+            <path d="M3.5 7 12 13l8.5-6" stroke="currentColor" strokeWidth="1.7" />
+          </svg>
+        </span>
+        <h2 className="grotesk m-0 mt-4 text-[20px] font-extrabold" style={{ color: "var(--ink)" }}>
+          {t("sentTitle")}
+        </h2>
+        <p className="m-0 mt-2 text-[14px]" style={{ color: "var(--ink-soft)" }}>
+          {t("sentBody", { email: email.trim() })}
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -148,7 +246,7 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
                     <button
                       type="button"
                       aria-label="-"
-                      onClick={() => setItemQty(it.item_type, Math.max(0, q - 1))}
+                      onClick={() => setQty((p) => ({ ...p, [it.item_type]: Math.max(0, q - 1) }))}
                       disabled={q === 0}
                       className="grotesk flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] text-[18px] font-bold disabled:opacity-40"
                       style={{ borderColor: "var(--rule)", color: "var(--navy)" }}
@@ -161,7 +259,7 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
                     <button
                       type="button"
                       aria-label="+"
-                      onClick={() => setItemQty(it.item_type, Math.min(it.daily_capacity, q + 1))}
+                      onClick={() => setQty((p) => ({ ...p, [it.item_type]: Math.min(it.daily_capacity, q + 1) }))}
                       disabled={q >= it.daily_capacity}
                       className="grotesk flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] text-[18px] font-bold disabled:opacity-40"
                       style={{ borderColor: "var(--rule)", color: "var(--navy)" }}
@@ -175,7 +273,17 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          id="guest_phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          label={t("phoneLabel")}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+
+        {showEmail ? (
           <FormField
             id="guest_email"
             type="email"
@@ -185,16 +293,11 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <FormField
-            id="guest_phone"
-            type="tel"
-            required
-            autoComplete="tel"
-            label={t("phoneLabel")}
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </div>
+        ) : (
+          <p className="mono m-0 text-[12.5px]" style={{ color: "var(--ink-soft)" }}>
+            {t("loggedInAs", { email: meEmail })}
+          </p>
+        )}
 
         <div className="flex items-center justify-between border-t pt-4" style={{ borderColor: "var(--rule)" }}>
           <span className="grotesk text-[15px] font-bold" style={{ color: "var(--ink)" }}>
@@ -211,10 +314,10 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
           </p>
         )}
 
-        <SubmitButton loading={submitting}>{submitting ? t("submitting") : t("submit")}</SubmitButton>
+        <SubmitButton>{t("submit")}</SubmitButton>
 
         <p className="m-0 text-center text-[12.5px]" style={{ color: "var(--ink-soft)" }}>
-          {t("note")}
+          {showEmail ? t("verifyNote") : t("note")}
         </p>
       </div>
     </form>

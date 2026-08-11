@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { api, ApiError, isStatus, retryAfterSeconds } from "@/lib/api";
 import { formatDuration } from "@/lib/countdown";
+import { readPendingBooking } from "@/lib/pendingBooking";
 import { Link, useRouter } from "@/i18n/navigation";
 import AuthShell from "../../../components/AuthShell";
 import Spinner from "../../../components/Spinner";
@@ -27,7 +28,9 @@ function VerifyContent() {
       .then(() => {
         if (cancelled) return;
         setStatus("success");
-        router.replace("/cont");
+        // Resume a booking the traveler started before verifying, if any.
+        const pending = readPendingBooking();
+        router.replace(pending?.location_slug ? `/l/${pending.location_slug}` : "/cont");
       })
       .catch((err) => {
         if (cancelled) return;

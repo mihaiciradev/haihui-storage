@@ -62,7 +62,21 @@ function BookingStatus() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border-[1.5px] p-5" style={{ borderColor: "var(--rule)", background: "var(--surface)", boxShadow: "var(--shadow)" }}>
+      <div
+        className="mt-6 flex flex-col items-center gap-3 rounded-2xl border-[1.5px] p-5"
+        style={{ borderColor: "var(--rule)", background: "var(--surface)", boxShadow: "var(--shadow)" }}
+      >
+        <span className="mono text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: "var(--ink-soft)" }}>
+          {t("qrLabel")}
+        </span>
+        <div className="rounded-xl bg-white p-3">
+          {/* Public QR image served by the API — no auth needed. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={b.qr_url} alt={b.code} width={180} height={180} />
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-2xl border-[1.5px] p-5" style={{ borderColor: "var(--rule)", background: "var(--surface)", boxShadow: "var(--shadow)" }}>
         <Row label={t("stateLabel")}>
           <span
             className="mono inline-block rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.04em]"

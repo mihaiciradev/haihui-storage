@@ -189,8 +189,9 @@ export interface CreateBookingInput {
   location_slug: string;
   storage_date: string; // YYYY-MM-DD
   items: { item_type: string; qty: number }[];
-  guest_email: string;
   guest_phone: string;
+  // NOTE: no email — POST /bookings takes the email from the verified
+  // hh_traveler_session (magic-link). Body must NOT include guest_email.
   source?: string | null;
   utm_source?: string | null;
   utm_medium?: string | null;
@@ -206,6 +207,7 @@ export interface CreatedBooking {
   storage_date: string;
   amount_total: number;
   currency: string;
+  qr_url: string;
   items: BookingItem[];
 }
 
@@ -216,6 +218,7 @@ export interface Booking {
   storage_date: string;
   amount_total: number;
   currency: string;
+  qr_url: string;
   items: BookingItem[];
   location_name: string;
   location_address: string;

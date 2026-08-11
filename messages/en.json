@@ -245,7 +245,13 @@
       "submitting": "Booking…",
       "emptyItems": "Pick at least one bag.",
       "perDay": "/ day",
-      "note": "No online payment for now. You confirm on the spot at the shop and get a booking email."
+      "note": "No online payment for now. You confirm on the spot at the shop and get a booking email.",
+      "verifyNote": "We'll email you a link to confirm your booking. No online payment.",
+      "loggedInAs": "Booking as {email}",
+      "needEmail": "Add your email to confirm your booking.",
+      "sentTitle": "Check your email",
+      "sentBody": "We sent a link to {email}. Open it to confirm your booking.",
+      "completing": "Confirming your booking…"
     },
     "status": {
       "title": "Booking confirmed",
@@ -259,7 +265,8 @@
       "locationLabel": "Shop",
       "confirmed": "Confirmed",
       "savedNote": "Save this link. It's proof of your booking.",
-      "viewLocation": "View the shop"
+      "viewLocation": "View the shop",
+      "qrLabel": "Show this code at the shop"
     }
   }
 }
