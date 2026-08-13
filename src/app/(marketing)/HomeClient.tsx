@@ -13,6 +13,7 @@ interface Copy {
   steps: { title: string; body: string }[];
   partnerLink: string;
   partnerHref: string;
+  legal: string;
 }
 
 const COPY: Record<Lang, Copy> = {
@@ -35,6 +36,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     partnerLink: "Ești o afacere? Devino partener!",
     partnerHref: "/business",
+    legal: "Date legale",
   },
   en: {
     htmlLang: "en",
@@ -55,6 +57,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     partnerLink: "Are you a business? Become a partner!",
     partnerHref: "/empresas",
+    legal: "Legal notice",
   },
   es: {
     htmlLang: "es",
@@ -75,6 +78,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     partnerLink: "¿Tienes un negocio? ¡Hazte socio!",
     partnerHref: "/empresas",
+    legal: "Aviso legal",
   },
 };
 
@@ -261,7 +265,7 @@ export default function HomeClient() {
         </div>
       </main>
 
-      <footer className="relative flex justify-center px-5 pb-8 sm:px-8">
+      <footer className="relative flex flex-col items-center gap-3 px-5 pb-8 pt-4 text-center sm:px-8">
         <Link
           href={t.partnerHref}
           className="mono flex items-center gap-1.5 text-[12px] font-medium tracking-[0.02em] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
@@ -272,6 +276,33 @@ export default function HomeClient() {
             <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
+
+        <div className="flex flex-col items-center gap-1.5" style={{ color: "var(--ink-soft)" }}>
+          <p className="mono m-0 max-w-[90vw] text-[11px] tracking-[0.02em]">
+            WEBBINGHUB S.R.L. · CUI RO49317150 · Reg. Com. J2023004928352
+          </p>
+          <p className="mono m-0 text-[11px] tracking-[0.02em]">
+            <a
+              href="mailto:support@webbinghub.io"
+              className="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
+            >
+              support@webbinghub.io
+            </a>
+            {" · "}
+            <a
+              href="tel:+40736394784"
+              className="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
+            >
+              +40 736 394 784
+            </a>
+          </p>
+          <Link
+            href="/legal-data"
+            className="mono text-[11px] font-medium tracking-[0.02em] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
+          >
+            {t.legal}
+          </Link>
+        </div>
       </footer>
     </div>
   );
