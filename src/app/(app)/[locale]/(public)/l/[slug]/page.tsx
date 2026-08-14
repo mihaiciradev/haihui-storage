@@ -13,10 +13,13 @@ import {
   savePendingBooking,
 } from "@/lib/pendingBooking";
 import {
+  formatDate,
   formatRon,
   isoPlusDays,
   localizedCityName,
   localizedDescription,
+  nightsBetween,
+  parseItemsQuery,
   shortTime,
   todayISO,
   weekdayLabel,
@@ -34,6 +37,7 @@ type Phase = "form" | "sent" | "booking";
 
 function BookingForm({ loc }: { loc: PublicLocation }) {
   const t = useTranslations("book.form");
+  const tSearch = useTranslations("book.search");
   const tShared = useTranslations("shared");
   const tItems = useTranslations("common.itemTypes");
   const locale = useLocale();
@@ -45,6 +49,7 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
   const meEmail = me.state.status === "success" ? me.state.data.email : "";
 
   const [date, setDate] = useState(todayISO());
+  const [pickup, setPickup] = useState("");
   const [qty, setQty] = useState<Record<string, number>>({});
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -58,16 +63,34 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
 
   const showEmail = !loggedIn || forceVerify;
 
+  const nights = nightsBetween(date, pickup);
   const total = useMemo(
-    () => loc.item_types.reduce((sum, it) => sum + (qty[it.item_type] ?? 0) * it.price_ron, 0),
-    [loc.item_types, qty],
+    () => loc.item_types.reduce((sum, it) => sum + (qty[it.item_type] ?? 0) * it.price_ron, 0) * nights,
+    [loc.item_types, qty, nights],
   );
 
-  // Pre-fill from a pending booking (traveler returning after verifying email).
+  // Pre-fill from the search selection carried in the URL, or from a pending
+  // booking (traveler returning after verifying their email).
   useEffect(() => {
+    const urlItems = parseItemsQuery(searchParams.getAll("items"));
+    const urlDate = searchParams.get("storage_date");
+    if (urlItems.length > 0 || urlDate) {
+      if (urlDate) setDate(urlDate);
+      const urlPickup = searchParams.get("pickup_date");
+      if (urlPickup) setPickup(urlPickup);
+      if (urlItems.length > 0) {
+        const next: Record<string, number> = {};
+        urlItems.forEach((i) => {
+          next[i.item_type] = i.qty;
+        });
+        setQty(next);
+      }
+      return;
+    }
     const pending = readPendingBooking();
     if (pending && pending.location_slug === loc.slug) {
       setDate(pending.storage_date);
+      if (pending.pickup_date) setPickup(pending.pickup_date);
       setPhone(pending.guest_phone);
       const next: Record<string, number> = {};
       pending.items.forEach((i) => {
@@ -75,6 +98,7 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
       });
       setQty(next);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.slug]);
 
   function mapError(err: unknown): string {
@@ -128,6 +152,7 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
       guest_phone: phone.trim(),
       locale,
     };
+    if (pickup && pickup > date) payload.pickup_date = pickup;
     const source = searchParams.get("source");
     const utmSource = searchParams.get("utm_source");
     const utmMedium = searchParams.get("utm_medium");
@@ -210,16 +235,35 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
       </h2>
 
       <div className="mt-5 flex flex-col gap-5">
-        <FormField
-          id="storage_date"
-          type="date"
-          required
-          min={todayISO()}
-          max={isoPlusDays(31)}
-          label={t("dateLabel")}
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-        />
+        <div>
+          <div className="grid grid-cols-2 gap-4">
+            <FormField
+              id="storage_date"
+              type="date"
+              required
+              min={todayISO()}
+              max={isoPlusDays(31)}
+              label={t("dropoff")}
+              value={date}
+              onChange={(e) => {
+                setDate(e.target.value);
+                if (pickup && pickup < e.target.value) setPickup("");
+              }}
+            />
+            <FormField
+              id="pickup_date"
+              type="date"
+              min={date}
+              max={isoPlusDays(31)}
+              label={t("pickupLabel")}
+              value={pickup}
+              onChange={(e) => setPickup(e.target.value)}
+            />
+          </div>
+          <p className="mono m-0 mt-1.5 text-[11.5px]" style={{ color: "var(--ink-soft)" }}>
+            {t("sameDayHint")}
+          </p>
+        </div>
 
         <div>
           <span className="mono text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: "var(--ink-soft)" }}>
@@ -300,9 +344,16 @@ function BookingForm({ loc }: { loc: PublicLocation }) {
         )}
 
         <div className="flex items-center justify-between border-t pt-4" style={{ borderColor: "var(--rule)" }}>
-          <span className="grotesk text-[15px] font-bold" style={{ color: "var(--ink)" }}>
-            {t("totalLabel")}
-          </span>
+          <div className="flex flex-col">
+            <span className="grotesk text-[15px] font-bold" style={{ color: "var(--ink)" }}>
+              {t("totalLabel")}
+            </span>
+            {nights > 1 && (
+              <span className="mono text-[12px]" style={{ color: "var(--ink-soft)" }}>
+                {formatDate(date, locale)} → {formatDate(pickup, locale)} · {tSearch("days", { count: nights })}
+              </span>
+            )}
+          </div>
           <span className="grotesk text-[22px] font-extrabold" style={{ color: "var(--navy)" }}>
             {formatRon(total, locale)}
           </span>

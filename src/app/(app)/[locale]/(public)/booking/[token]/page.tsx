@@ -85,7 +85,14 @@ function BookingStatus() {
             {b.status === "confirmed" ? t("confirmed") : b.status}
           </span>
         </Row>
-        <Row label={t("dateLabel")}>{formatDate(b.storage_date, locale)}</Row>
+        {b.pickup_date && b.pickup_date > b.storage_date ? (
+          <>
+            <Row label={t("dropoffLabel")}>{formatDate(b.storage_date, locale)}</Row>
+            <Row label={t("pickupLabel")}>{formatDate(b.pickup_date, locale)}</Row>
+          </>
+        ) : (
+          <Row label={t("dateLabel")}>{formatDate(b.storage_date, locale)}</Row>
+        )}
         <Row label={t("itemsLabel")}>
           <div className="flex flex-col items-end gap-0.5">
             {b.items.map((it) => (

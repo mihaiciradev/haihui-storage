@@ -218,6 +218,39 @@ export function localizedDescription(
     : loc.description_ro ?? loc.description_en;
 }
 
+/** Row of GET /locations/search — already filtered + priced for the query. */
+export interface LocationSearchResult {
+  id: string;
+  name: string;
+  slug: string;
+  city_slug: string;
+  city_name_ro: string;
+  city_name_en: string;
+  address: string;
+  lat: number;
+  lng: number;
+  photos: string[];
+  total_price_ron: number;
+  nights: number;
+}
+
+/** {bag:2, trolley:1} → ["bag:2","trolley:1"] for the repeatable `items` param. */
+export function itemsToQuery(items: Record<string, number>): string[] {
+  return Object.entries(items)
+    .filter(([, qty]) => qty > 0)
+    .map(([type, qty]) => `${type}:${qty}`);
+}
+
+/** ["bag:2","trolley:1"] → [{item_type:"bag", qty:2}, …]; drops malformed entries. */
+export function parseItemsQuery(values: string[]): { item_type: string; qty: number }[] {
+  return values
+    .map((v) => {
+      const [type, qty] = v.split(":");
+      return { item_type: type, qty: parseInt(qty ?? "", 10) };
+    })
+    .filter((i) => i.item_type && Number.isFinite(i.qty) && i.qty > 0);
+}
+
 /* ---- Bookings (public, guest checkout) ---- */
 
 export interface BookingItem {
@@ -229,6 +262,7 @@ export interface BookingItem {
 export interface CreateBookingInput {
   location_slug: string;
   storage_date: string; // YYYY-MM-DD
+  pickup_date?: string; // YYYY-MM-DD; defaults to storage_date (same-day)
   items: { item_type: string; qty: number }[];
   guest_phone: string;
   // NOTE: no email — POST /bookings takes the email from the verified
@@ -246,6 +280,7 @@ export interface CreatedBooking {
   booking_token: string;
   status: string;
   storage_date: string;
+  pickup_date: string;
   amount_total: number;
   currency: string;
   qr_url: string;
@@ -260,6 +295,7 @@ export interface PartnerBooking {
   code: string;
   status: BookingStatus;
   storage_date: string;
+  pickup_date: string;
   guest_email: string;
   guest_phone: string;
   amount_total: number;
@@ -282,6 +318,7 @@ export interface Booking {
   code: string;
   status: string;
   storage_date: string;
+  pickup_date: string;
   amount_total: number;
   currency: string;
   qr_url: string;
@@ -290,6 +327,18 @@ export interface Booking {
   location_address: string;
   location_slug: string;
   created_at: string;
+}
+
+/**
+ * Calendar days covered by a booking, matching the API's `nights`:
+ * same-day (no pickup, or pickup ≤ storage) = 1; each extra day adds one.
+ */
+export function nightsBetween(storage: string, pickup?: string | null): number {
+  if (!pickup || pickup <= storage) return 1;
+  const a = new Date(`${storage}T00:00:00`);
+  const b = new Date(`${pickup}T00:00:00`);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 1;
+  return Math.round((b.getTime() - a.getTime()) / 86_400_000) + 1;
 }
 
 /** Today's date as YYYY-MM-DD (local). */

@@ -155,7 +155,10 @@ function StaffBookings() {
                       {b.code}
                     </span>
                     <span className="block truncate text-[12.5px]" style={{ color: "var(--ink-soft)" }}>
-                      {b.guest_phone} · {formatDate(b.storage_date, locale)}
+                      {b.guest_phone} ·{" "}
+                      {b.pickup_date && b.pickup_date > b.storage_date
+                        ? `${formatDate(b.storage_date, locale)} → ${formatDate(b.pickup_date, locale)}`
+                        : formatDate(b.storage_date, locale)}
                     </span>
                   </div>
                   <span

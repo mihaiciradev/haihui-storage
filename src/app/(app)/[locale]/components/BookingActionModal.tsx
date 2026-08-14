@@ -141,7 +141,11 @@ export default function BookingActionModal({
         </div>
 
         <div className="mt-4">
-          <Row label={t("dateLabel")}>{formatDate(booking.storage_date, locale)}</Row>
+          <Row label={t("dateLabel")}>
+            {booking.pickup_date && booking.pickup_date > booking.storage_date
+              ? `${formatDate(booking.storage_date, locale)} → ${formatDate(booking.pickup_date, locale)}`
+              : formatDate(booking.storage_date, locale)}
+          </Row>
           <Row label={t("itemsLabel")}>
             <div className="flex flex-col items-end gap-0.5">
               {booking.items.map((it) => (

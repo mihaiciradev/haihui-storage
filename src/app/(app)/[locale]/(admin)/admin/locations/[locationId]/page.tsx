@@ -82,7 +82,11 @@ function ShopBookings() {
                     </span>
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]" style={{ color: "var(--ink-soft)" }}>
-                    <span>{formatDate(b.storage_date, locale)}</span>
+                    <span>
+                      {b.pickup_date && b.pickup_date > b.storage_date
+                        ? `${formatDate(b.storage_date, locale)} → ${formatDate(b.pickup_date, locale)}`
+                        : formatDate(b.storage_date, locale)}
+                    </span>
                     <span>{b.guest_phone}</span>
                     <span className="truncate">{b.guest_email}</span>
                     {b.checked_in_at && <span>{t("checkedIn")}: {dt(b.checked_in_at)}</span>}

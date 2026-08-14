@@ -279,6 +279,22 @@
       "from": "de la",
       "perDay": "/ zi"
     },
+    "search": {
+      "title": "Găsește un loc pentru bagaje",
+      "subtitle": "Alege orașul, ce lași și când.",
+      "cityLabel": "Oraș",
+      "cityAll": "Toate orașele",
+      "itemsLabel": "Ce lași?",
+      "dropoffLabel": "Data lăsării",
+      "pickupLabel": "Data ridicării",
+      "sameDayHint": "Lasă gol pentru aceeași zi.",
+      "submit": "Caută",
+      "needItems": "Alege cel puțin un bagaj.",
+      "resultsTitle": "Locuri disponibile",
+      "resultsEmpty": "Niciun loc pentru ce ai ales. Încearcă altă dată sau alt oraș.",
+      "loadError": "Nu am putut căuta. Încearcă din nou.",
+      "days": "{count, plural, =1 {# zi} other {# zile}}"
+    },
     "location": {
       "back": "Toate magazinele",
       "loadError": "Nu am putut încărca magazinul.",
@@ -305,7 +321,13 @@
       "needEmail": "Adaugă emailul ca să confirmi rezervarea.",
       "sentTitle": "Verifică-ți emailul",
       "sentBody": "Ți-am trimis un link la {email}. Deschide-l ca să confirmi rezervarea.",
-      "completing": "Îți confirmăm rezervarea…"
+      "completing": "Îți confirmăm rezervarea…",
+      "summaryTitle": "Rezervarea ta",
+      "dropoff": "Lăsare",
+      "pickup": "Ridicare",
+      "pickupLabel": "Data ridicării",
+      "sameDayHint": "Lasă gol pentru aceeași zi.",
+      "changeSelection": "Schimbă"
     },
     "status": {
       "title": "Rezervare confirmată",
@@ -314,6 +336,8 @@
       "codeLabel": "Cod",
       "stateLabel": "Status",
       "dateLabel": "Data",
+      "dropoffLabel": "Lăsare",
+      "pickupLabel": "Ridicare",
       "itemsLabel": "Bagaje",
       "totalLabel": "Total",
       "locationLabel": "Magazin",

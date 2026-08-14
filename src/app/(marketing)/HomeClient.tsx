@@ -9,7 +9,7 @@ type Lang = "ro" | "en" | "es";
 interface Copy {
   htmlLang: string;
   banner: { chip: string; headline: string; sub: string };
-  hero: { line1: string; line2: string; sub: string };
+  hero: { line1: string; line2: string; sub: string; cta: string };
   steps: { title: string; body: string }[];
   partnerLink: string;
   partnerHref: string;
@@ -28,6 +28,7 @@ const COPY: Record<Lang, Copy> = {
       line1: "Lasă bagajul.",
       line2: "Te duci haihui prin oraș.",
       sub: "Rezervi online, aduci bagajul la un magazin de încredere și pleci cu mâinile goale.",
+      cta: "Caută un loc pentru bagaje",
     },
     steps: [
       { title: "Cauți un magazin aproape", body: "Pe hartă, lângă gară sau în centru, oricând ai nevoie." },
@@ -49,6 +50,7 @@ const COPY: Record<Lang, Copy> = {
       line1: "Drop your bag.",
       line2: "Go explore the city.",
       sub: "Book online, leave your bag at a trusted shop, and head off with your hands free.",
+      cta: "Find luggage storage",
     },
     steps: [
       { title: "Find a shop nearby", body: "On the map, near the station or downtown, whenever you need it." },
@@ -70,6 +72,7 @@ const COPY: Record<Lang, Copy> = {
       line1: "Deja tu equipaje.",
       line2: "Vete a descubrir la ciudad.",
       sub: "Reservas online, dejas tu equipaje en una tienda de confianza y te vas con las manos libres.",
+      cta: "Encuentra dónde dejar tu equipaje",
     },
     steps: [
       { title: "Busca una tienda cerca", body: "En el mapa, junto a la estación o en el centro, cuando lo necesites." },
@@ -230,6 +233,16 @@ export default function HomeClient() {
           >
             {t.hero.sub}
           </p>
+          <Link
+            href="/l"
+            className="grotesk mt-7 inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5"
+            style={{ background: "var(--navy)", boxShadow: "var(--shadow)" }}
+          >
+            {t.hero.cta}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
         </div>
 
         <div className="grid w-full gap-4 sm:grid-cols-3">

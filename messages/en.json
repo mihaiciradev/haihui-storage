@@ -279,6 +279,22 @@
       "from": "from",
       "perDay": "/ day"
     },
+    "search": {
+      "title": "Find luggage storage",
+      "subtitle": "Pick the city, what you're leaving, and when.",
+      "cityLabel": "City",
+      "cityAll": "All cities",
+      "itemsLabel": "What are you leaving?",
+      "dropoffLabel": "Drop-off date",
+      "pickupLabel": "Pick-up date",
+      "sameDayHint": "Leave empty for same-day.",
+      "submit": "Search",
+      "needItems": "Pick at least one bag.",
+      "resultsTitle": "Available spots",
+      "resultsEmpty": "No spots for that. Try another date or city.",
+      "loadError": "Couldn't search. Try again.",
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
     "location": {
       "back": "All shops",
       "loadError": "Couldn't load the shop.",
@@ -305,7 +321,13 @@
       "needEmail": "Add your email to confirm your booking.",
       "sentTitle": "Check your email",
       "sentBody": "We sent a link to {email}. Open it to confirm your booking.",
-      "completing": "Confirming your booking…"
+      "completing": "Confirming your booking…",
+      "summaryTitle": "Your booking",
+      "dropoff": "Drop-off",
+      "pickup": "Pick-up",
+      "pickupLabel": "Pick-up date",
+      "sameDayHint": "Leave empty for same-day.",
+      "changeSelection": "Change"
     },
     "status": {
       "title": "Booking confirmed",
@@ -314,6 +336,8 @@
       "codeLabel": "Code",
       "stateLabel": "Status",
       "dateLabel": "Date",
+      "dropoffLabel": "Drop-off",
+      "pickupLabel": "Pick-up",
       "itemsLabel": "Bags",
       "totalLabel": "Total",
       "locationLabel": "Shop",
