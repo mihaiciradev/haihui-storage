@@ -178,11 +178,7 @@ export default function HomeClient() {
         style={{ background: "radial-gradient(circle, var(--navy-tint), transparent 70%)" }}
       />
 
-      <div className="absolute right-5 top-5 z-20 sm:right-8 sm:top-6">
-        <LangToggle lang={lang} onChange={choose} />
-      </div>
-
-      <Header />
+      <Header right={<LangToggle lang={lang} onChange={choose} />} />
 
       <main className="relative mx-auto flex w-full max-w-[900px] flex-1 flex-col items-center justify-center gap-14 px-5 py-12 sm:px-8">
         {/* Under-construction banner */}
@@ -275,48 +271,19 @@ export default function HomeClient() {
               </div>
             </div>
           ))}
-        </div>
-      </main>
-
-      <footer className="relative flex flex-col items-center gap-3 px-5 pb-8 pt-4 text-center sm:px-8">
-        <Link
-          href={t.partnerHref}
-          className="mono flex items-center gap-1.5 text-[12px] font-medium tracking-[0.02em] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
-          style={{ color: "var(--ink-soft)" }}
-        >
-          {t.partnerLink}
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </Link>
-
-        <div className="flex flex-col items-center gap-1.5" style={{ color: "var(--ink-soft)" }}>
-          <p className="mono m-0 max-w-[90vw] text-[11px] tracking-[0.02em]">
-            WEBBINGHUB S.R.L. · CUI RO49317150 · Reg. Com. J2023004928352
-          </p>
-          <p className="mono m-0 text-[11px] tracking-[0.02em]">
-            <a
-              href="mailto:support@webbinghub.io"
-              className="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
-            >
-              support@webbinghub.io
-            </a>
-            {" · "}
-            <a
-              href="tel:+40736394784"
-              className="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
-            >
-              +40 736 394 784
-            </a>
-          </p>
+          {/* Partner nudge — the full company footer is rendered by the layout. */}
           <Link
-            href="/legal-data"
-            className="mono text-[11px] font-medium tracking-[0.02em] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
+            href={t.partnerHref}
+            className="mono col-span-full mt-2 flex items-center justify-center gap-1.5 text-[12.5px] font-medium tracking-[0.02em] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--ink)]"
+            style={{ color: "var(--ink-soft)" }}
           >
-            {t.legal}
+            {t.partnerLink}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </div>
-      </footer>
+      </main>
     </div>
   );
 }

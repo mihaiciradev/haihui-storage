@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
 import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -75,7 +76,10 @@ export default function RootLayout({
       lang="ro"
       className={`${bricolage.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

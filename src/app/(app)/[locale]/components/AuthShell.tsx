@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import AppFooter from "./AppFooter";
 
 export default function AuthShell({ children }: { children: React.ReactNode }) {
   return (
@@ -26,6 +27,8 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </main>
+
+      <AppFooter />
     </div>
   );
 }
