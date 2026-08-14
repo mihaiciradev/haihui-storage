@@ -20,6 +20,7 @@ const COPY: Record<Lang, {
   legalData: string;
   contact: string;
   rights: string;
+  anpc: string;
 }> = {
   ro: {
     tagline: "Lasă bagajul, du-te haihui prin oraș.",
@@ -31,6 +32,7 @@ const COPY: Record<Lang, {
     legalData: "Date legale",
     contact: "Contact",
     rights: "Toate drepturile rezervate.",
+    anpc: "ANPC — Soluționarea Alternativă a Litigiilor",
   },
   en: {
     tagline: "Drop your bag, go explore the city.",
@@ -42,6 +44,7 @@ const COPY: Record<Lang, {
     legalData: "Legal notice",
     contact: "Contact",
     rights: "All rights reserved.",
+    anpc: "ANPC — Consumer dispute resolution (SAL)",
   },
 };
 
@@ -123,15 +126,28 @@ export default function SiteFooter({ lang = "ro" }: { lang?: Lang }) {
 
         {/* Legal bar */}
         <div
-          className="mt-10 flex flex-col gap-2 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+          className="mt-10 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
           style={{ borderColor: "var(--rule-soft)" }}
         >
-          <p className="mono m-0 text-[11px] tracking-[0.02em]" style={{ color: "var(--ink-soft)" }}>
-            {COMPANY.legal}
-          </p>
-          <p className="mono m-0 text-[11px] tracking-[0.02em]" style={{ color: "var(--ink-soft)" }}>
-            © {year} Haihui Storage · {t.rights}
-          </p>
+          {/* ANPC — Autoritatea Națională pentru Protecția Consumatorilor (SAL). */}
+          <a
+            href="https://anpc.ro/ce-este-sal/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 rounded-md transition-opacity hover:opacity-80"
+            aria-label={t.anpc}
+          >
+            <img src="/assets/anpc.png" alt={t.anpc} width={128} height={60} className="h-[42px] w-auto" />
+          </a>
+
+          <div className="flex flex-col gap-1 sm:items-end">
+            <p className="mono m-0 text-[11px] tracking-[0.02em]" style={{ color: "var(--ink-soft)" }}>
+              {COMPANY.legal}
+            </p>
+            <p className="mono m-0 text-[11px] tracking-[0.02em]" style={{ color: "var(--ink-soft)" }}>
+              © {year} Haihui Storage · {t.rights}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
