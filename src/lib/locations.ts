@@ -109,6 +109,47 @@ export function formatDate(iso: string, locale: string): string {
     : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(d);
 }
 
+/** Bytes → binary size label (e.g. 5242880 → "5 MB", 10737418240 → "10 GB"). */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const units = ["KB", "MB", "GB", "TB"];
+  let value = bytes / 1024;
+  let i = 0;
+  while (value >= 1024 && i < units.length - 1) {
+    value /= 1024;
+    i += 1;
+  }
+  const rounded = value < 10 ? Math.round(value * 10) / 10 : Math.round(value);
+  return `${rounded} ${units[i]}`;
+}
+
+/** GET /admin/usage — account-wide R2 storage usage. */
+export interface AdminUsage {
+  r2: {
+    month: string;
+    storage_bytes: number;
+    storage_limit_bytes: number;
+    storage_pct: number;
+    uploads_this_month: number;
+    class_a_limit_month: number;
+    class_a_pct: number;
+    class_b_tracked: boolean;
+  };
+}
+
+/** Row of GET /admin/events — append-only audit log. */
+export interface AdminEvent {
+  id: string;
+  actor_type: "user" | "staff" | "admin" | "system";
+  actor_id: string | null;
+  entity_type: string;
+  entity_id: string;
+  action: string;
+  payload: Record<string, unknown>;
+  ip: string | null;
+  created_at: string;
+}
+
 /** Amount in RON → localized currency string. */
 export function formatRon(amount: number, locale: string): string {
   return new Intl.NumberFormat(locale === "en" ? "en" : "ro", {
@@ -209,6 +250,31 @@ export interface CreatedBooking {
   currency: string;
   qr_url: string;
   items: BookingItem[];
+}
+
+export type BookingStatus = "confirmed" | "stored" | "released";
+
+/** Row of GET /partner/bookings + lookup + check-in/out (staff-facing). */
+export interface PartnerBooking {
+  id: string;
+  code: string;
+  status: BookingStatus;
+  storage_date: string;
+  guest_email: string;
+  guest_phone: string;
+  amount_total: number;
+  currency: string;
+  items: BookingItem[];
+  created_at: string;
+  checked_in_at: string | null;
+  checked_out_at: string | null;
+  photo_count: number;
+}
+
+export interface BookingPhoto {
+  id: string;
+  url: string;
+  taken_at: string;
 }
 
 /** GET /bookings/{token}. */

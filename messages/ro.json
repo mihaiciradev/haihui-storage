@@ -125,6 +125,35 @@
       "utmLabel": "Cod UTM",
       "closed": "Închis",
       "capacityUnit": "{count}/zi"
+    },
+    "ops": {
+      "title": "Rezervări",
+      "subtitle": "Predă și ridică bagajele scanând codul clientului.",
+      "lookupTitle": "Caută o rezervare",
+      "lookupPlaceholder": "Cod (HH-...) sau link QR",
+      "lookupSubmit": "Caută",
+      "lookupError": "Rezervarea nu a fost găsită.",
+      "listEmpty": "Nicio rezervare încă.",
+      "listError": "Nu am putut încărca rezervările.",
+      "reload": "Reîncarcă",
+      "statusConfirmed": "Confirmată",
+      "statusStored": "În depozit",
+      "statusReleased": "Ridicată",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "processing": "Se procesează…",
+      "itemsLabel": "Bagaje",
+      "phoneLabel": "Telefon",
+      "emailLabel": "Email",
+      "dateLabel": "Data",
+      "checkedInAt": "Predat la",
+      "checkedOutAt": "Ridicat la",
+      "close": "Închide",
+      "photosLabel": "Poze",
+      "addPhoto": "Adaugă poză",
+      "photosUnavailable": "Pozele sunt indisponibile momentan.",
+      "photoError": "Nu am putut încărca poza.",
+      "locationLink": "Detalii locație"
     }
   },
   "admin": {
@@ -212,6 +241,31 @@
       "qrLabel": "Cod QR pentru vânzător",
       "copyLink": "Copiază linkul",
       "linkCopied": "Link copiat"
+    },
+    "usage": {
+      "title": "Stocare",
+      "storageLine": "{used} din {total}",
+      "uploadsLine": "{used} din {total} încărcări luna aceasta",
+      "readNote": "Operațiunile de citire nu sunt numărate.",
+      "loadError": "Nu am putut încărca datele de stocare."
+    },
+    "bookings": {
+      "title": "Rezervări",
+      "back": "Înapoi la locații",
+      "empty": "Nicio rezervare pentru această locație.",
+      "loadError": "Nu am putut încărca rezervările.",
+      "notFound": "Locația nu a fost găsită.",
+      "guestLabel": "Client",
+      "checkedIn": "Predat",
+      "checkedOut": "Ridicat",
+      "photos": "Poze"
+    },
+    "events": {
+      "title": "Jurnal de activitate",
+      "link": "Jurnal",
+      "back": "Înapoi la locații",
+      "empty": "Nicio activitate încă.",
+      "loadError": "Nu am putut încărca jurnalul."
     }
   },
   "book": {

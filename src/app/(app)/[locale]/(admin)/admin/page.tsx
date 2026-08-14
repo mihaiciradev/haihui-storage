@@ -9,6 +9,7 @@ import AuthGuard from "../../components/AuthGuard";
 import PanelShell from "../../components/PanelShell";
 import Spinner from "../../components/Spinner";
 import RotateTokenModal from "../../components/RotateTokenModal";
+import StorageUsage from "../../components/StorageUsage";
 
 function statusColor(status: LocationStatus): { bg: string; fg: string } {
   if (status === "active") return { bg: "var(--go-tint)", fg: "var(--go)" };
@@ -20,6 +21,7 @@ function LocationsList() {
   const t = useTranslations("admin.locations");
   const tStatus = useTranslations("common.status");
   const tGuide = useTranslations("guide");
+  const tEvents = useTranslations("admin.events");
   const locale = useLocale();
   const { state, reload } = useApiQuery<LocationSummary[]>("/admin/locations");
   const [rotate, setRotate] = useState<{ id: string; name: string } | null>(null);
@@ -47,6 +49,13 @@ function LocationsList() {
             {tGuide("link")}
           </Link>
           <Link
+            href="/admin/events"
+            className="mono text-[13px] font-bold underline"
+            style={{ color: "var(--navy)" }}
+          >
+            {tEvents("link")}
+          </Link>
+          <Link
             href="/admin/new"
             className="grotesk rounded-xl px-5 py-2.5 text-[14px] font-bold text-white"
             style={{ background: "var(--navy)" }}
@@ -55,6 +64,8 @@ function LocationsList() {
           </Link>
         </div>
       </div>
+
+      <StorageUsage />
 
       {state.status === "loading" && (
         <div className="mt-8">
@@ -114,9 +125,13 @@ function LocationsList() {
                 return (
                   <tr key={loc.id} style={{ background: i % 2 === 1 ? "#FBF9F4" : "var(--surface)" }}>
                     <td className="px-4 py-3" style={{ borderTop: "1px solid var(--rule-soft)" }}>
-                      <span className="grotesk font-bold" style={{ color: "var(--ink)" }}>
+                      <Link
+                        href={`/admin/locations/${loc.id}?name=${encodeURIComponent(loc.name)}`}
+                        className="grotesk font-bold underline decoration-transparent transition-colors hover:decoration-current"
+                        style={{ color: "var(--navy)" }}
+                      >
                         {loc.name}
-                      </span>
+                      </Link>
                       <span className="mono block text-[11.5px]" style={{ color: "var(--ink-soft)" }}>
                         {loc.slug}
                       </span>

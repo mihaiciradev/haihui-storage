@@ -97,8 +97,28 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
+// Multipart upload — no JSON Content-Type so the browser sets the boundary.
+async function uploadRequest<T>(path: string, form: FormData): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    credentials: "include",
+    body: form,
+  });
+  const isJson = res.headers.get("content-type")?.includes("application/json");
+  const data = isJson ? await res.json().catch(() => null) : null;
+  if (!res.ok) {
+    const detail =
+      data && typeof data === "object" && "detail" in data
+        ? (data as { detail: unknown }).detail
+        : undefined;
+    throw new ApiError(extractErrorMessage(data, res.status), res.status, detail);
+  }
+  return data as T;
+}
+
 export const api = {
   post: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: "POST", body: body !== undefined ? JSON.stringify(body) : undefined }),
   get: <T>(path: string) => request<T>(path, { method: "GET" }),
+  upload: <T>(path: string, form: FormData) => uploadRequest<T>(path, form),
 };

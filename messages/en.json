@@ -125,6 +125,35 @@
       "utmLabel": "UTM code",
       "closed": "Closed",
       "capacityUnit": "{count}/day"
+    },
+    "ops": {
+      "title": "Bookings",
+      "subtitle": "Drop off and pick up bags by scanning the guest's code.",
+      "lookupTitle": "Find a booking",
+      "lookupPlaceholder": "Code (HH-...) or QR link",
+      "lookupSubmit": "Find",
+      "lookupError": "Booking not found.",
+      "listEmpty": "No bookings yet.",
+      "listError": "Couldn't load bookings.",
+      "reload": "Reload",
+      "statusConfirmed": "Confirmed",
+      "statusStored": "Stored",
+      "statusReleased": "Picked up",
+      "checkIn": "Check in",
+      "checkOut": "Check out",
+      "processing": "Processing…",
+      "itemsLabel": "Bags",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "dateLabel": "Date",
+      "checkedInAt": "Dropped off",
+      "checkedOutAt": "Picked up",
+      "close": "Close",
+      "photosLabel": "Photos",
+      "addPhoto": "Add photo",
+      "photosUnavailable": "Photos are temporarily unavailable.",
+      "photoError": "Couldn't upload the photo.",
+      "locationLink": "Location details"
     }
   },
   "admin": {
@@ -212,6 +241,31 @@
       "qrLabel": "Vendor QR code",
       "copyLink": "Copy link",
       "linkCopied": "Link copied"
+    },
+    "usage": {
+      "title": "Storage",
+      "storageLine": "{used} of {total}",
+      "uploadsLine": "{used} of {total} uploads this month",
+      "readNote": "Read operations not tracked.",
+      "loadError": "Couldn't load storage usage."
+    },
+    "bookings": {
+      "title": "Bookings",
+      "back": "Back to locations",
+      "empty": "No bookings for this location.",
+      "loadError": "Couldn't load bookings.",
+      "notFound": "Location not found.",
+      "guestLabel": "Guest",
+      "checkedIn": "Dropped off",
+      "checkedOut": "Picked up",
+      "photos": "Photos"
+    },
+    "events": {
+      "title": "Activity log",
+      "link": "Activity log",
+      "back": "Back to locations",
+      "empty": "No activity yet.",
+      "loadError": "Couldn't load the log."
     }
   },
   "book": {
