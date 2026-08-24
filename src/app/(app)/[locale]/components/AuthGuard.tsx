@@ -5,10 +5,18 @@ import { useTranslations } from "next-intl";
 import { api, isStatus, retryAfterSeconds } from "@/lib/api";
 import { formatDuration } from "@/lib/countdown";
 import { useRouter } from "@/i18n/navigation";
+import { SessionProvider, type Session, type SessionRole } from "@/lib/session";
 import AuthShell from "./AuthShell";
 import Spinner from "./Spinner";
 
 type State = "checking" | "authorized" | "error";
+
+/** Map a `/me` endpoint to the role it authenticates. */
+function roleForEndpoint(endpoint: string): SessionRole {
+  if (endpoint.startsWith("/admin")) return "admin";
+  if (endpoint.startsWith("/partner")) return "partner";
+  return "traveler";
+}
 
 /**
  * Client-side session gate. Calls the given `/me` endpoint with the browser's
@@ -39,15 +47,18 @@ export default function AuthGuard({
   const [state, setState] = useState<State>("checking");
   const [errorMsg, setErrorMsg] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [session, setSession] = useState<Session | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setState("checking");
 
     api
-      .get(endpoint)
-      .then(() => {
-        if (!cancelled) setState("authorized");
+      .get<Record<string, unknown>>(endpoint)
+      .then((data) => {
+        if (cancelled) return;
+        setSession({ role: roleForEndpoint(endpoint), raw: data ?? {} });
+        setState("authorized");
       })
       .catch((err) => {
         if (cancelled) return;
@@ -72,7 +83,7 @@ export default function AuthGuard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [endpoint, redirectTo, attempt]);
 
-  if (state === "authorized") return <>{children}</>;
+  if (state === "authorized") return <SessionProvider value={session}>{children}</SessionProvider>;
 
   return (
     <AuthShell>
