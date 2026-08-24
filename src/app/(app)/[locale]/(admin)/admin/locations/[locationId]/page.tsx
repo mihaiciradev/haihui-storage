@@ -10,6 +10,9 @@ import { formatDate, type BookingStatus, type PartnerBooking } from "@/lib/locat
 import AuthGuard from "../../../../components/AuthGuard";
 import PanelShell from "../../../../components/PanelShell";
 import Spinner from "../../../../components/Spinner";
+import LocationOverrides from "../../../../components/LocationOverrides";
+import LocationPhotos from "../../../../components/LocationPhotos";
+import StaffRoster from "../../../../components/StaffRoster";
 
 function statusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
@@ -98,6 +101,18 @@ function ShopBookings() {
             })}
           </div>
         )}
+      </div>
+
+      <div className="mt-10 border-t pt-8" style={{ borderColor: "var(--rule)" }}>
+        <StaffRoster locationId={params.locationId} />
+      </div>
+
+      <div className="mt-10 border-t pt-8" style={{ borderColor: "var(--rule)" }}>
+        <LocationPhotos basePath={`/admin/locations/${params.locationId}/photos`} />
+      </div>
+
+      <div className="mt-10 border-t pt-8" style={{ borderColor: "var(--rule)" }}>
+        <LocationOverrides basePath={`/admin/locations/${params.locationId}/overrides`} />
       </div>
     </div>
   );

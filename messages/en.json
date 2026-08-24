@@ -22,6 +22,52 @@
       "oversized": "Oversized"
     }
   },
+  "overrides": {
+    "title": "Special days & closures",
+    "subtitle": "Close or change hours for specific dates.",
+    "empty": "No special dates. Normal hours apply.",
+    "loadError": "Couldn't load the special dates.",
+    "addTitle": "Add a date",
+    "dateLabel": "Date",
+    "closedToggle": "Closed all day",
+    "openLabel": "Opens",
+    "closeLabel": "Closes",
+    "save": "Save",
+    "saving": "Saving…",
+    "closedTag": "Closed",
+    "remove": "Remove",
+    "removeError": "Couldn't remove the date.",
+    "saveError": "Couldn't save. Check the fields.",
+    "needTimes": "Add both opening and closing time.",
+    "byLabel": "added by {who}"
+  },
+  "staff": {
+    "title": "Staff",
+    "loadError": "Couldn't load the staff.",
+    "empty": "No staff members.",
+    "roleOwner": "Owner",
+    "roleStaff": "Staff",
+    "active": "Active",
+    "inactive": "Deactivated",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "lastLogin": "Last login",
+    "neverLoggedIn": "Never",
+    "actionError": "Couldn't update. Try again."
+  },
+  "photos": {
+    "title": "Photos",
+    "subtitle": "Up to 12 photos. JPEG, PNG or WEBP, max 8MB.",
+    "empty": "No photos yet.",
+    "loadError": "Couldn't load the photos.",
+    "add": "Add photo",
+    "uploading": "Uploading…",
+    "remove": "Remove",
+    "uploadError": "Couldn't upload. Check the file type and size.",
+    "removeError": "Couldn't remove the photo.",
+    "full": "You've reached the 12-photo limit.",
+    "unavailable": "Photo storage is unavailable right now."
+  },
   "guide": {
     "pageTitleAdmin": "Guide",
     "pageTitleOwner": "How it works",
@@ -81,8 +127,16 @@
       "retry": "Request a new link"
     },
     "cont": {
-      "title": "You're signed in",
-      "body": "Your traveler account is active. Bookings will show up here soon."
+      "title": "My bookings",
+      "body": "Your traveler account is active.",
+      "empty": "You don't have any bookings yet.",
+      "loadError": "Couldn't load your bookings.",
+      "newBooking": "Book a spot",
+      "resend": "Resend email",
+      "resending": "Sending…",
+      "resent": "Check your inbox.",
+      "resendError": "Couldn't send the email.",
+      "viewItems": "Bags"
     }
   },
   "partner": {

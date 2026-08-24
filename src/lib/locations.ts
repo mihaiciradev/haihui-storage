@@ -307,6 +307,48 @@ export interface PartnerBooking {
   photo_count: number;
 }
 
+/** GET /bookings — the caller's own booking history (no token/qr_url in list view). */
+export interface TravelerBooking {
+  id: string;
+  code: string;
+  status: BookingStatus;
+  storage_date: string;
+  pickup_date: string;
+  amount_total: number;
+  currency: string;
+  items: BookingItem[];
+  location_name: string;
+  location_slug: string;
+  created_at: string;
+}
+
+/** Row of GET /admin/locations/{id}/staff. */
+export interface StaffMember {
+  staff_id: string;
+  name: string;
+  role: string;
+  is_active: boolean;
+  last_login_at: string | null;
+}
+
+/** GET/POST /partner/location/photos (+ admin mirror) — a stored location photo. */
+export interface LocationPhoto {
+  key: string;
+  url: string;
+}
+
+/**
+ * A calendar override on a location's normal weekly hours.
+ * GET/POST /partner/location/overrides + the /admin/locations/{id}/overrides mirror.
+ */
+export interface LocationOverride {
+  date: string; // YYYY-MM-DD
+  closed: boolean;
+  open_time: string | null; // "HH:MM:SS" when closed=false
+  close_time: string | null;
+  created_by: string;
+}
+
 export interface BookingPhoto {
   id: string;
   url: string;

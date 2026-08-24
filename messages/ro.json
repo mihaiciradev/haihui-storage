@@ -22,6 +22,52 @@
       "oversized": "Voluminos"
     }
   },
+  "overrides": {
+    "title": "Zile speciale și închideri",
+    "subtitle": "Închide sau schimbă programul pentru anumite date.",
+    "empty": "Nicio dată specială. Se aplică programul normal.",
+    "loadError": "Nu am putut încărca datele speciale.",
+    "addTitle": "Adaugă o dată",
+    "dateLabel": "Data",
+    "closedToggle": "Închis toată ziua",
+    "openLabel": "Deschide",
+    "closeLabel": "Închide",
+    "save": "Salvează",
+    "saving": "Se salvează…",
+    "closedTag": "Închis",
+    "remove": "Șterge",
+    "removeError": "Nu am putut șterge data.",
+    "saveError": "Nu am putut salva. Verifică datele.",
+    "needTimes": "Adaugă ora de deschidere și de închidere.",
+    "byLabel": "adăugat de {who}"
+  },
+  "staff": {
+    "title": "Personal",
+    "loadError": "Nu am putut încărca personalul.",
+    "empty": "Niciun angajat.",
+    "roleOwner": "Proprietar",
+    "roleStaff": "Angajat",
+    "active": "Activ",
+    "inactive": "Dezactivat",
+    "deactivate": "Dezactivează",
+    "reactivate": "Reactivează",
+    "lastLogin": "Ultima conectare",
+    "neverLoggedIn": "Niciodată",
+    "actionError": "Nu am putut actualiza. Încearcă din nou."
+  },
+  "photos": {
+    "title": "Poze",
+    "subtitle": "Până la 12 poze. JPEG, PNG sau WEBP, max 8MB.",
+    "empty": "Nicio poză încă.",
+    "loadError": "Nu am putut încărca pozele.",
+    "add": "Adaugă poză",
+    "uploading": "Se încarcă…",
+    "remove": "Șterge",
+    "uploadError": "Nu am putut încărca poza. Verifică tipul și dimensiunea.",
+    "removeError": "Nu am putut șterge poza.",
+    "full": "Ai atins limita de 12 poze.",
+    "unavailable": "Stocarea pozelor nu e disponibilă momentan."
+  },
   "guide": {
     "pageTitleAdmin": "Ghid",
     "pageTitleOwner": "Cum funcționează",
@@ -81,8 +127,16 @@
       "retry": "Cere un link nou"
     },
     "cont": {
-      "title": "Ești autentificat",
-      "body": "Contul tău de călător este activ. Rezervările vor apărea aici curând."
+      "title": "Rezervările mele",
+      "body": "Contul tău de călător este activ.",
+      "empty": "Încă nu ai nicio rezervare.",
+      "loadError": "Nu am putut încărca rezervările.",
+      "newBooking": "Rezervă un loc",
+      "resend": "Retrimite emailul",
+      "resending": "Se trimite…",
+      "resent": "Verifică-ți inboxul.",
+      "resendError": "Nu am putut trimite emailul.",
+      "viewItems": "Bagaje"
     }
   },
   "partner": {

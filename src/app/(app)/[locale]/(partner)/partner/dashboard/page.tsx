@@ -19,6 +19,8 @@ import AuthGuard from "../../../components/AuthGuard";
 import PanelShell from "../../../components/PanelShell";
 import Spinner from "../../../components/Spinner";
 import BookingActionModal from "../../../components/BookingActionModal";
+import LocationOverrides from "../../../components/LocationOverrides";
+import LocationPhotos from "../../../components/LocationPhotos";
 
 function bookingStatusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
@@ -259,6 +261,14 @@ function OwnerLocationSection() {
             })}
           </ul>
         </div>
+      </div>
+
+      <div className="mt-8 border-t pt-6" style={{ borderColor: "var(--rule)" }}>
+        <LocationPhotos basePath="/partner/location/photos" />
+      </div>
+
+      <div className="mt-8 border-t pt-6" style={{ borderColor: "var(--rule)" }}>
+        <LocationOverrides basePath="/partner/location/overrides" />
       </div>
     </section>
   );
