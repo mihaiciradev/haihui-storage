@@ -136,7 +136,13 @@
       "resending": "Se trimite…",
       "resent": "Verifică-ți inboxul.",
       "resendError": "Nu am putut trimite emailul.",
-      "viewItems": "Bagaje"
+      "viewItems": "Bagaje",
+      "cancel": "Anulează rezervarea",
+      "cancelConfirm": "Sigur anulezi? Nu se poate reveni.",
+      "cancelYes": "Da, anulează",
+      "cancelNo": "Nu",
+      "cancelling": "Se anulează…",
+      "cancelError": "Nu am putut anula rezervarea."
     }
   },
   "partner": {
@@ -193,6 +199,7 @@
       "statusConfirmed": "Confirmată",
       "statusStored": "În depozit",
       "statusReleased": "Ridicată",
+      "statusCancelled": "Anulată",
       "checkIn": "Check-in",
       "checkOut": "Check-out",
       "processing": "Se procesează…",

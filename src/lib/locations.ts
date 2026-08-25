@@ -287,7 +287,7 @@ export interface CreatedBooking {
   items: BookingItem[];
 }
 
-export type BookingStatus = "confirmed" | "stored" | "released";
+export type BookingStatus = "confirmed" | "stored" | "released" | "cancelled";
 
 /** Row of GET /partner/bookings + lookup + check-in/out (staff-facing). */
 export interface PartnerBooking {

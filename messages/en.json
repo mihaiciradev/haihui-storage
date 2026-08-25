@@ -136,7 +136,13 @@
       "resending": "Sending…",
       "resent": "Check your inbox.",
       "resendError": "Couldn't send the email.",
-      "viewItems": "Bags"
+      "viewItems": "Bags",
+      "cancel": "Cancel booking",
+      "cancelConfirm": "Cancel for sure? This can't be undone.",
+      "cancelYes": "Yes, cancel",
+      "cancelNo": "No",
+      "cancelling": "Cancelling…",
+      "cancelError": "Couldn't cancel the booking."
     }
   },
   "partner": {
@@ -193,6 +199,7 @@
       "statusConfirmed": "Confirmed",
       "statusStored": "Stored",
       "statusReleased": "Picked up",
+      "statusCancelled": "Cancelled",
       "checkIn": "Check in",
       "checkOut": "Check out",
       "processing": "Processing…",

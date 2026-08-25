@@ -25,6 +25,7 @@ import LocationPhotos from "../../../components/LocationPhotos";
 function bookingStatusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
   if (status === "stored") return { bg: "var(--brass-tint)", fg: "var(--brass-deep)" };
+  if (status === "cancelled") return { bg: "var(--stop-tint)", fg: "var(--stop)" };
   return { bg: "var(--go-tint)", fg: "var(--go)" };
 }
 
@@ -45,7 +46,13 @@ function StaffBookings() {
   const [lookupError, setLookupError] = useState("");
 
   const statusLabel = (s: BookingStatus) =>
-    s === "confirmed" ? t("statusConfirmed") : s === "stored" ? t("statusStored") : t("statusReleased");
+    s === "confirmed"
+      ? t("statusConfirmed")
+      : s === "stored"
+        ? t("statusStored")
+        : s === "cancelled"
+          ? t("statusCancelled")
+          : t("statusReleased");
 
   async function lookup(e: FormEvent) {
     e.preventDefault();

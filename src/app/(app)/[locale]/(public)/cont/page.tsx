@@ -14,6 +14,7 @@ import Spinner from "../../components/Spinner";
 function statusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
   if (status === "stored") return { bg: "var(--brass-tint)", fg: "var(--brass-deep)" };
+  if (status === "cancelled") return { bg: "var(--stop-tint)", fg: "var(--stop)" };
   return { bg: "var(--go-tint)", fg: "var(--go)" };
 }
 
@@ -23,10 +24,19 @@ function BookingRow({ b }: { b: TravelerBooking }) {
   const tItems = useTranslations("common.itemTypes");
   const locale = useLocale();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<BookingStatus>(b.status);
+  const [confirming, setConfirming] = useState(false);
+  const [cancelState, setCancelState] = useState<"idle" | "cancelling" | "error">("idle");
 
-  const c = statusColor(b.status);
+  const c = statusColor(status);
   const statusLabel =
-    b.status === "confirmed" ? tStatus("statusConfirmed") : b.status === "stored" ? tStatus("statusStored") : tStatus("statusReleased");
+    status === "confirmed"
+      ? tStatus("statusConfirmed")
+      : status === "stored"
+        ? tStatus("statusStored")
+        : status === "cancelled"
+          ? tStatus("statusCancelled")
+          : tStatus("statusReleased");
   const itemLabel = (it: string) =>
     it === "bag" ? tItems("bag") : it === "trolley" ? tItems("trolley") : it === "oversized" ? tItems("oversized") : it;
 
@@ -37,6 +47,18 @@ function BookingRow({ b }: { b: TravelerBooking }) {
       setState("sent");
     } catch {
       setState("error");
+    }
+  }
+
+  async function cancel() {
+    setCancelState("cancelling");
+    try {
+      const updated = await api.post<TravelerBooking>(`/bookings/${b.id}/cancel`);
+      setStatus(updated.status);
+      setConfirming(false);
+      setCancelState("idle");
+    } catch {
+      setCancelState("error");
     }
   }
 
@@ -77,7 +99,7 @@ function BookingRow({ b }: { b: TravelerBooking }) {
         {b.items.map((it) => `${it.qty} × ${itemLabel(it.item_type)}`).join(", ")}
       </div>
 
-      <div className="mt-3 flex items-center gap-3 border-t pt-3" style={{ borderColor: "var(--rule-soft)" }}>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-3" style={{ borderColor: "var(--rule-soft)" }}>
         <button
           type="button"
           onClick={resend}
@@ -95,6 +117,50 @@ function BookingRow({ b }: { b: TravelerBooking }) {
         {state === "error" && (
           <span className="text-[12.5px]" style={{ color: "var(--stop)" }}>
             {t("resendError")}
+          </span>
+        )}
+
+        {status === "confirmed" &&
+          (confirming ? (
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="text-[12.5px]" style={{ color: "var(--ink)" }}>
+                {t("cancelConfirm")}
+              </span>
+              <button
+                type="button"
+                onClick={cancel}
+                disabled={cancelState === "cancelling"}
+                className="mono text-[12.5px] font-bold underline disabled:opacity-50"
+                style={{ color: "var(--stop)" }}
+              >
+                {cancelState === "cancelling" ? t("cancelling") : t("cancelYes")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirming(false);
+                  setCancelState("idle");
+                }}
+                disabled={cancelState === "cancelling"}
+                className="mono text-[12.5px] font-bold underline disabled:opacity-50"
+                style={{ color: "var(--ink-soft)" }}
+              >
+                {t("cancelNo")}
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="mono text-[12.5px] font-bold underline"
+              style={{ color: "var(--stop)" }}
+            >
+              {t("cancel")}
+            </button>
+          ))}
+        {cancelState === "error" && (
+          <span className="text-[12.5px]" style={{ color: "var(--stop)" }}>
+            {t("cancelError")}
           </span>
         )}
       </div>

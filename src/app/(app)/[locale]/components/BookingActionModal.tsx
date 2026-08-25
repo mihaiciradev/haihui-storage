@@ -13,6 +13,7 @@ import {
 function statusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
   if (status === "stored") return { bg: "var(--brass-tint)", fg: "var(--brass-deep)" };
+  if (status === "cancelled") return { bg: "var(--stop-tint)", fg: "var(--stop)" };
   return { bg: "var(--go-tint)", fg: "var(--go)" };
 }
 
@@ -56,7 +57,13 @@ export default function BookingActionModal({
   const itemLabel = (it: string) =>
     it === "bag" ? tItems("bag") : it === "trolley" ? tItems("trolley") : it === "oversized" ? tItems("oversized") : it;
   const statusLabel = (s: BookingStatus) =>
-    s === "confirmed" ? t("statusConfirmed") : s === "stored" ? t("statusStored") : t("statusReleased");
+    s === "confirmed"
+      ? t("statusConfirmed")
+      : s === "stored"
+        ? t("statusStored")
+        : s === "cancelled"
+          ? t("statusCancelled")
+          : t("statusReleased");
   const dt = (iso: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 

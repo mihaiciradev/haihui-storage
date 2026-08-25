@@ -17,6 +17,7 @@ import StaffRoster from "../../../../components/StaffRoster";
 function statusColor(status: BookingStatus): { bg: string; fg: string } {
   if (status === "confirmed") return { bg: "var(--navy-tint)", fg: "var(--navy)" };
   if (status === "stored") return { bg: "var(--brass-tint)", fg: "var(--brass-deep)" };
+  if (status === "cancelled") return { bg: "var(--stop-tint)", fg: "var(--stop)" };
   return { bg: "var(--go-tint)", fg: "var(--go)" };
 }
 
@@ -30,7 +31,13 @@ function ShopBookings() {
   const { state } = useApiQuery<PartnerBooking[]>(`/admin/locations/${params.locationId}/bookings`);
 
   const statusLabel = (s: BookingStatus) =>
-    s === "confirmed" ? tOps("statusConfirmed") : s === "stored" ? tOps("statusStored") : tOps("statusReleased");
+    s === "confirmed"
+      ? tOps("statusConfirmed")
+      : s === "stored"
+        ? tOps("statusStored")
+        : s === "cancelled"
+          ? tOps("statusCancelled")
+          : tOps("statusReleased");
   const dt = (iso: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 
